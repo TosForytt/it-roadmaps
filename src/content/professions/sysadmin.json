@@ -64,12 +64,12 @@
           "verified": true
         },
         {
-          "title": "Microsoft Learn: обучение Windows Server",
-          "url": "https://learn.microsoft.com/ru-ru/training/browse/?products=windows-server",
+          "title": "Microsoft Learn: обучение Windows",
+          "url": "https://learn.microsoft.com/ru-ru/training/browse/?products=windows",
           "type": "course",
           "lang": "ru",
           "free": true,
-          "why": "Каталог бесплатных модулей Microsoft на русском. Пригодится на этом и следующих этапах.",
+          "why": "Каталог бесплатных модулей Microsoft на русском по клиентской Windows: установка, настройка, управление.",
           "verified": true
         }
       ],

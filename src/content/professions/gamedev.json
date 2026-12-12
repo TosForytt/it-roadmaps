@@ -457,12 +457,12 @@
           "verified": true
         },
         {
-          "title": "Robert Nystrom «Game Programming Patterns»: раздел Optimization Patterns",
-          "url": "https://gameprogrammingpatterns.com/",
-          "type": "book",
+          "title": "Godot: Performance",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/performance/index.html",
+          "type": "docs",
           "lang": "en",
           "free": true,
-          "why": "Глава о том, как устроить данные и объекты, чтобы игра работала быстро.",
+          "why": "Официальный раздел документации Godot об оптимизации: профилирование, CPU, GPU, физика.",
           "verified": true
         }
       ],

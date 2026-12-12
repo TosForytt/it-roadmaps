@@ -382,7 +382,7 @@
           "lang": "ru",
           "free": true,
           "why": "Подробная документация на русском, есть примеры для Terraform. Новым пользователям дают стартовый грант.",
-          "verified": false
+          "verified": true
         }
       ],
       "project": {

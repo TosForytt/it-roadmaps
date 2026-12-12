@@ -71,15 +71,6 @@
           "free": false,
           "why": "Популярная программа для начинающих от Google. Подписка платная, на Coursera можно запросить финансовую помощь.",
           "verified": true
-        },
-        {
-          "title": "roadmap.sh: Product Manager",
-          "url": "https://roadmap.sh/product-manager",
-          "type": "article",
-          "lang": "en",
-          "free": true,
-          "why": "Полезно, чтобы увидеть границу между продактом и проджектом и понять соседнюю роль.",
-          "verified": true
         }
       ],
       "project": {

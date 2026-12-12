@@ -7,7 +7,9 @@ import { SITE_NAME, SITE_DESCRIPTION, REPO_URL, url } from '../lib/site.js';
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 
 const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Адрес страницы всегда со слешем на конце (кроме файлов вроде 404.html)
+const path = /\/$|\.[a-z]+$/.test(Astro.url.pathname) ? Astro.url.pathname : Astro.url.pathname + "/";
+const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(url('og-image.png'), Astro.site).href;
 ---
 

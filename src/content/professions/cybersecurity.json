@@ -514,12 +514,12 @@
           "verified": true
         },
         {
-          "title": "TryHackMe: Pre Security и другие пути",
-          "url": "https://tryhackme.com/path/outline/presecurity",
+          "title": "CyLab Security Academy (бывший picoCTF)",
+          "url": "https://picoctf.org/",
           "type": "practice",
           "lang": "en",
           "free": true,
-          "why": "Площадка с путями по обеим веткам: удобно закрывать пробелы и готовиться к сертификациям.",
+          "why": "Бесплатная платформа университета Carnegie Mellon, выросшая из picoCTF — одного из самых известных CTF для начинающих: задачи, обучение и соревнования.",
           "verified": true
         }
       ],
