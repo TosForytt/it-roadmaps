@@ -1,0 +1,34 @@
+# Раз в неделю проверяет все ссылки в роадмапах.
+# Если найдены битые, создаёт Issue со списком.
+name: Check links
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # каждый понедельник в 06:00 UTC (09:00 по Москве)
+  workflow_dispatch: # можно запустить вручную во вкладке Actions
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверить ссылки
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml 'src/content/professions/*.json'
+          output: ./lychee-report.md
+          fail: false
+
+      - name: Создать Issue, если есть битые ссылки
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: 'Битые ссылки в роадмапах'
+          content-filepath: ./lychee-report.md
+          labels: broken-links

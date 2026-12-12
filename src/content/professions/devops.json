@@ -1,0 +1,569 @@
+{
+  "title": "DevOps-инженер",
+  "icon": "⚙️",
+  "order": 7,
+  "summary": "Автоматизирует путь кода от разработчика до пользователей: сборка, тесты, деплой, серверы, мониторинг. Делает так, чтобы релизы были частыми и спокойными.",
+  "about": {
+    "what": "DevOps — это подход, при котором разработка и эксплуатация работают вместе, а DevOps-инженер — человек, который строит для этого инструменты. Он настраивает конвейер CI/CD: разработчик отправил код, а через 15 минут тот уже проверен тестами и работает на серверах. Он описывает инфраструктуру кодом, чтобы новый сервер поднимался одной командой, а не вручную за день. Он настраивает мониторинг и первым узнаёт, если что-то сломалось. В эту профессию часто приходят из системного администрирования или бэкенда, но можно и с нуля, если не бояться Linux и командной строки.",
+    "tasks": [
+      "Настраивать CI/CD: автоматическую сборку, тестирование и выкладку кода",
+      "Упаковывать приложения в контейнеры и запускать их в Kubernetes",
+      "Описывать инфраструктуру кодом (Terraform, Ansible)",
+      "Настраивать мониторинг, логи и оповещения",
+      "Разбираться с инцидентами: почему упал сервис и как не допустить повторения",
+      "Оптимизировать затраты на облако и серверы"
+    ],
+    "confusedWith": [
+      {
+        "slug": "sysadmin",
+        "difference": "обслуживает серверы, сеть и рабочие места, часто вручную. DevOps автоматизирует инфраструктуру кодом и тесно работает с разработчиками."
+      },
+      {
+        "slug": "backend",
+        "difference": "пишет код приложения. DevOps отвечает за то, как этот код собирается, выкладывается и работает в продакшене."
+      },
+      {
+        "slug": "devsecops",
+        "difference": "делает то же самое, но с упором на безопасность: встраивает проверки уязвимостей в конвейер."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "linux",
+      "title": "Linux и командная строка",
+      "level": "start",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "linux-fs-perms",
+          "title": "Файловая система, права, пользователи",
+          "why": "Почти вся инфраструктура работает на Linux. Половина проблем на серверах — это права доступа и места на диске.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "processes-services",
+          "title": "Процессы, сервисы (systemd), логи",
+          "why": "Нужно уметь найти зависший процесс, перезапустить сервис и прочитать его логи.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "packages-ssh",
+          "title": "Пакетные менеджеры и SSH",
+          "why": "Установка софта и удалённый доступ к серверам — ежедневная работа DevOps-инженера.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "text-tools",
+          "title": "grep, sed, awk, конвейеры",
+          "why": "Позволяют за секунды найти нужное в гигабайтах логов.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Основы Linux (Stepik)",
+          "url": "https://stepik.org/course/762",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Бесплатный курс на русском с практикой в терминале: файлы, права, процессы.",
+          "verified": true
+        },
+        {
+          "title": "Введение в Linux (Институт биоинформатики, Stepik)",
+          "url": "https://stepik.org/course/73",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Короткий практический курс, хорошо дополняет предыдущий: удалённая работа, скрипты.",
+          "verified": true
+        },
+        {
+          "title": "William Shotts «The Linux Command Line»",
+          "url": "https://linuxcommand.org/tlcl.php",
+          "type": "book",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатная книга, которая подробно учит работе в терминале от первой команды до скриптов.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Свой сервер на виртуальной машине",
+        "description": "Поставьте Ubuntu Server в VirtualBox (или возьмите дешёвый VPS). Настройте вход по SSH-ключу, запретите вход по паролю, создайте пользователя с sudo, настройте файрвол (ufw). Запишите все шаги в README."
+      }
+    },
+    {
+      "id": "networks",
+      "title": "Компьютерные сети",
+      "level": "start",
+      "duration": "1 месяц",
+      "topics": [
+        {
+          "id": "tcp-ip",
+          "title": "Модель TCP/IP, IP-адреса, порты, подсети",
+          "why": "Когда сервис «не открывается», в половине случаев проблема в сети. Без основ её не найти.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "dns-http-tls",
+          "title": "DNS, HTTP, TLS-сертификаты",
+          "why": "Каждый сайт — это домен, запись DNS и сертификат. Их настройка — обычная задача DevOps.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "net-tools",
+          "title": "Сетевые утилиты: ping, curl, dig, ss, tcpdump",
+          "why": "Инструменты диагностики, которыми вы будете пользоваться при каждом инциденте.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Андрей Созыкин «Компьютерные сети»",
+          "url": "https://www.asozykin.ru/courses/networks_online",
+          "type": "video",
+          "lang": "ru",
+          "free": true,
+          "why": "Бесплатный видеокурс на русском, где сети объясняются просто и по порядку, от физического уровня до HTTP.",
+          "verified": true
+        },
+        {
+          "title": "MDN: Обзор протокола HTTP",
+          "url": "https://developer.mozilla.org/ru/docs/Web/HTTP/Overview",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Надёжный справочник по HTTP: запросы, ответы, заголовки, коды.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Сайт со своим доменом и HTTPS",
+        "description": "На сервере с прошлого этапа поднимите простую страницу, привяжите домен (подойдёт бесплатный поддомен) и получите сертификат Let's Encrypt. Опишите, что происходит при запросе от DNS до ответа."
+      }
+    },
+    {
+      "id": "scripting",
+      "title": "Скрипты: Bash и Python",
+      "level": "start",
+      "duration": "1–1,5 месяца",
+      "topics": [
+        {
+          "id": "bash",
+          "title": "Bash-скрипты: переменные, условия, циклы",
+          "why": "Автоматизация мелких задач на серверах почти всегда начинается с Bash-скрипта.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "python-devops",
+          "title": "Python для автоматизации",
+          "why": "Когда скрипт перерастает 50 строк, его лучше писать на Python: работа с API, JSON, файлами.",
+          "duration": "3–4 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "git-devops",
+          "title": "Git",
+          "why": "В DevOps всё хранится в Git: код, конфигурации, описание инфраструктуры.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "BashGuide (Greg's Wiki)",
+          "url": "https://mywiki.wooledge.org/BashGuide",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Классическое руководство по Bash, которое учит писать правильно и избегать типичных ловушек.",
+          "verified": true
+        },
+        {
+          "title": "Pro Git (книга на русском)",
+          "url": "https://git-scm.com/book/ru/v2",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная бесплатная книга про Git.",
+          "verified": true
+        },
+        {
+          "title": "«Поколение Python»: курс для начинающих (Stepik)",
+          "url": "https://stepik.org/course/58852",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Много практики с автопроверкой. Достаточно первой половины курса.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Скрипт резервного копирования",
+        "description": "Bash-скрипт, который архивирует указанную папку, хранит последние 7 копий и удаляет старые, пишет лог и запускается по расписанию через cron. Бонус: версия на Python, которая отправляет уведомление в Telegram при ошибке."
+      }
+    },
+    {
+      "id": "containers",
+      "title": "Docker и веб-серверы",
+      "level": "junior",
+      "duration": "1–1,5 месяца",
+      "topics": [
+        {
+          "id": "docker-devops",
+          "title": "Docker: образы, контейнеры, Dockerfile",
+          "why": "Контейнеры — стандарт упаковки приложений. Без Docker сегодня не обходится почти ни одна DevOps-вакансия.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "compose-devops",
+          "title": "Docker Compose, сети и тома",
+          "why": "Позволяет поднять приложение с базой и кэшем одной командой и понять, как контейнеры общаются.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "nginx",
+          "title": "Nginx: веб-сервер и обратный прокси",
+          "why": "Nginx стоит перед большинством сайтов: раздаёт статику, проксирует запросы, держит HTTPS.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Docker: Get started",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное введение от контейнера до Compose.",
+          "verified": true
+        },
+        {
+          "title": "Docker Curriculum",
+          "url": "https://docker-curriculum.com/",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Подробный бесплатный туториал с примерами: от первого контейнера до многоконтейнерного приложения.",
+          "verified": true
+        },
+        {
+          "title": "Nginx: руководство для начинающих",
+          "url": "https://nginx.org/ru/docs/beginners_guide.html",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная документация на русском: как устроен конфиг, как раздавать статику и проксировать.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Приложение в контейнерах за Nginx",
+        "description": "Возьмите любое простое веб-приложение (можно с GitHub), напишите для него Dockerfile, docker-compose.yml с базой данных и Nginx как обратный прокси с HTTPS. Всё поднимается одной командой на вашем сервере."
+      }
+    },
+    {
+      "id": "cicd",
+      "title": "CI/CD",
+      "level": "junior",
+      "duration": "1 месяц",
+      "topics": [
+        {
+          "id": "ci-concepts",
+          "title": "Принципы CI/CD: сборка, тесты, артефакты, окружения",
+          "why": "Это сердце DevOps: каждое изменение автоматически проверяется и выкладывается без ручной работы.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "gitlab-github-ci",
+          "title": "GitLab CI или GitHub Actions",
+          "why": "GitLab CI особенно распространён в российских компаниях, GitHub Actions — в open source. Принципы одинаковые.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "deploy-strategies",
+          "title": "Стратегии деплоя: rolling, blue-green, canary",
+          "why": "Позволяют выкатывать новую версию без простоя и быстро откатиться, если что-то пошло не так.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "GitLab CI/CD: Get started",
+          "url": "https://docs.gitlab.com/ci/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация GitLab CI, самого популярного CI в российских компаниях.",
+          "verified": true
+        },
+        {
+          "title": "Документация GitHub Actions",
+          "url": "https://docs.github.com/ru/actions",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная документация на русском. Удобно практиковаться бесплатно на своих репозиториях.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Конвейер для приложения",
+        "description": "Для приложения с прошлого этапа настройте конвейер: линтер и тесты на каждый коммит, сборка Docker-образа и публикация в реестр, автоматический деплой на сервер при слиянии в main. Добавьте бейдж статуса в README."
+      }
+    },
+    {
+      "id": "iac",
+      "title": "Инфраструктура как код: Ansible и Terraform",
+      "level": "junior",
+      "duration": "1,5 месяца",
+      "topics": [
+        {
+          "id": "ansible",
+          "title": "Ansible: управление конфигурацией серверов",
+          "why": "Настраивает десятки серверов одинаково одной командой, а не вручную на каждом.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "terraform",
+          "title": "Terraform: создание инфраструктуры в облаке",
+          "why": "Описывает серверы, сети и базы в коде. Инфраструктуру можно пересоздать, проверить на ревью и откатить.",
+          "duration": "3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "cloud-basics-devops",
+          "title": "Основы облака: виртуальные машины, сети, хранилища",
+          "why": "Большинство компаний живёт в облаке. Нужно разобраться хотя бы с одним провайдером.",
+          "duration": "2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Ansible: Getting started",
+          "url": "https://docs.ansible.com/projects/ansible/latest/getting_started/index.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное введение: инвентарь, первые плейбуки и модули.",
+          "verified": true
+        },
+        {
+          "title": "HashiCorp: Terraform Tutorials",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальные пошаговые уроки для разных облаков, от первого ресурса до модулей.",
+          "verified": true
+        },
+        {
+          "title": "Документация Yandex Cloud",
+          "url": "https://yandex.cloud/ru/docs/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Подробная документация на русском, есть примеры для Terraform. Новым пользователям дают стартовый грант.",
+          "verified": false
+        }
+      ],
+      "project": {
+        "title": "Инфраструктура одной командой",
+        "description": "Terraform-ом создайте в облаке 2 виртуальные машины и сеть, Ansible-плейбуком установите на них Docker и Nginx и разверните приложение. Всё описано в коде; после terraform destroy и повторного запуска окружение поднимается заново без ручных шагов."
+      }
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "level": "middle",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "k8s-basics",
+          "title": "Основы: Pod, Deployment, Service, Ingress",
+          "why": "Kubernetes — стандарт для запуска контейнеров в больших компаниях. Есть почти в каждой вакансии Middle DevOps.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "k8s-config",
+          "title": "ConfigMap, Secret, тома, ресурсы и лимиты",
+          "why": "Без правильной конфигурации и лимитов одно приложение может «съесть» весь кластер.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "helm",
+          "title": "Helm и GitOps (Argo CD)",
+          "why": "Позволяют управлять десятками сервисов в кластере через шаблоны и Git, а не руками.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "k8s-internals",
+          "title": "Как устроен кластер изнутри",
+          "why": "Помогает разбираться в сложных проблемах, когда что-то сломалось на уровне самого кластера.",
+          "duration": "2 недели",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kubernetes: Основы (официальный туториал)",
+          "url": "https://kubernetes.io/ru/docs/tutorials/kubernetes-basics/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальный интерактивный туториал на русском: создать кластер, развернуть и масштабировать приложение.",
+          "verified": true
+        },
+        {
+          "title": "Kubernetes The Hard Way",
+          "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+          "type": "practice",
+          "lang": "en",
+          "free": true,
+          "why": "Ручная сборка кластера без автоматизации. Лучший способ понять, как всё устроено внутри.",
+          "verified": true
+        },
+        {
+          "title": "roadmap.sh: DevOps",
+          "url": "https://roadmap.sh/devops",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Подробная карта профессии. Помогает понять, какие инструменты учить дальше.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Приложение в Kubernetes",
+        "description": "Поднимите локальный кластер (minikube или kind), разверните в нём приложение с базой: Deployment, Service, Ingress, Secret, лимиты ресурсов, health-проверки. Упакуйте в Helm-чарт. Бонус: настройте Argo CD для деплоя из Git."
+      }
+    },
+    {
+      "id": "observability-sre",
+      "title": "Мониторинг, логи и надёжность (SRE)",
+      "level": "middle",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "prometheus-grafana",
+          "title": "Метрики: Prometheus и Grafana",
+          "why": "Показывают, что происходит с системой прямо сейчас: нагрузка, ошибки, время ответа.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "logging",
+          "title": "Сбор логов: Loki или ELK",
+          "why": "Когда серверов десятки, искать логи на каждом вручную невозможно. Нужен единый поиск.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "alerting",
+          "title": "Оповещения и дежурства",
+          "why": "Хорошие оповещения будят только тогда, когда действительно нужно действовать.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        },
+        {
+          "id": "sre-practices",
+          "title": "SRE: SLO, SLI, error budget, постмортемы",
+          "why": "Подход Google к надёжности: договориться, сколько ошибок допустимо, и учиться на инцидентах без поиска виноватых.",
+          "duration": "2 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Prometheus: Overview",
+          "url": "https://prometheus.io/docs/introduction/overview/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация самой популярной системы мониторинга.",
+          "verified": true
+        },
+        {
+          "title": "Google «Site Reliability Engineering»",
+          "url": "https://sre.google/sre-book/table-of-contents/",
+          "type": "book",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатная книга от Google, с которой началась профессия SRE. Читайте главы про SLO и мониторинг.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Мониторинг для своего кластера",
+        "description": "Разверните Prometheus и Grafana (например, через kube-prometheus-stack), сделайте дашборд для своего приложения, настройте оповещение в Telegram при росте ошибок. Сформулируйте SLO и проведите учебный «инцидент» с постмортемом."
+      }
+    }
+  ],
+  "mistakes": [
+    "Начинать с Kubernetes, не зная Linux и сетей. Без базы любая проблема в кластере станет тупиком.",
+    "Учить инструменты по списку, не понимая, какую проблему каждый решает.",
+    "Делать всё руками в консоли облака. Всё, что делаете дважды, оформляйте кодом.",
+    "Хранить пароли и токены в репозитории.",
+    "Игнорировать программирование. Без Bash и Python автоматизировать сложно."
+  ],
+  "canSkip": [
+    "Все облака сразу: хватит одного.",
+    "Сертификации (CKA и т. п.) до первой работы.",
+    "Service mesh (Istio), Kafka и прочую экзотику: это уровень Middle+ и выше.",
+    "Jenkins, если уже освоен GitLab CI или GitHub Actions.",
+    "Глубокое администрирование Windows Server, если целитесь в DevOps."
+  ],
+  "jobReady": {
+    "portfolio": [
+      "Репозиторий с инфраструктурой как кодом: Terraform + Ansible, поднимающие окружение с нуля",
+      "Приложение с полным CI/CD-конвейером и автоматическим деплоем",
+      "Docker Compose и Helm-чарт для одного приложения",
+      "README с диаграммой: что где запускается и как всё связано"
+    ],
+    "interviewQuestions": [
+      "Что происходит, когда вы вводите адрес сайта в браузере (с акцентом на DNS, TCP, TLS)?",
+      "Как найти, какой процесс занимает порт 80? Как посмотреть свободное место и что его съело?",
+      "Чем контейнер отличается от виртуальной машины?",
+      "Что такое слой в Docker-образе и как уменьшить размер образа?",
+      "Чем Deployment отличается от StatefulSet? Что такое Service и Ingress?",
+      "Как бы вы организовали CI/CD для микросервисов?",
+      "Сервис стал медленно отвечать. Ваши действия?",
+      "Что такое SLO и error budget?"
+    ]
+  },
+  "related": [
+    {
+      "slug": "devsecops",
+      "note": "Если интересна безопасность: те же инструменты плюс защита конвейера и инфраструктуры."
+    },
+    {
+      "slug": "sysadmin",
+      "note": "Частый вход в DevOps: системный администратор, который начал автоматизировать."
+    },
+    {
+      "slug": "backend",
+      "note": "Если хочется писать больше кода и меньше заниматься инфраструктурой."
+    }
+  ]
+}

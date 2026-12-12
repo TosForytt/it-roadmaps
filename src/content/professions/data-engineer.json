@@ -1,0 +1,653 @@
+{
+  "title": "Data Engineer (инженер данных)",
+  "icon": "🛢️",
+  "order": 4,
+  "summary": "Строит «трубопроводы» для данных: собирает их из разных источников, чистит и складывает в хранилище, чтобы аналитики и ML-инженеры могли с ними работать.",
+  "about": {
+    "what": "Данные в компании разбросаны по десяткам мест: база сайта, мобильное приложение, CRM, рекламные кабинеты, логи. Data Engineer собирает их в одно хранилище, приводит к понятному виду и следит, чтобы каждое утро там лежали свежие и правильные цифры. Без него аналитики тратили бы 80% времени на поиск и чистку данных. Это инженерная профессия: много SQL и Python, автоматизация, работа с большими объёмами и облачной инфраструктурой.",
+    "tasks": [
+      "Писать ETL/ELT-конвейеры: забрать данные из источника, преобразовать, загрузить в хранилище",
+      "Проектировать хранилище данных (DWH): какие таблицы, как они связаны, как обновляются",
+      "Настраивать расписание и зависимости задач в оркестраторе (Airflow)",
+      "Следить за качеством данных: дубли, пропуски, опоздавшие загрузки",
+      "Оптимизировать тяжёлые запросы и обработку больших объёмов (Spark, ClickHouse)",
+      "Помогать аналитикам и ML-инженерам получать нужные данные"
+    ],
+    "confusedWith": [
+      {
+        "slug": "data-analyst",
+        "difference": "ищет в данных ответы на вопросы бизнеса. Data Engineer делает так, чтобы эти данные вообще были: собранные, чистые и свежие."
+      },
+      {
+        "slug": "data-scientist",
+        "difference": "строит модели машинного обучения. Data Engineer готовит для них данные и инфраструктуру."
+      },
+      {
+        "slug": "backend",
+        "difference": "пишет API для пользователей. Data Engineer пишет конвейеры для внутренних потребителей данных."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "python-basics",
+      "title": "Python для работы с данными",
+      "level": "start",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "python-core",
+          "title": "Основы Python: типы, циклы, функции, коллекции",
+          "why": "Python — основной язык инженера данных. На нём пишут конвейеры, DAG в Airflow и задачи на Spark.",
+          "duration": "6–8 недель",
+          "priority": "must"
+        },
+        {
+          "id": "python-files-formats",
+          "title": "Работа с файлами: CSV, JSON",
+          "why": "Данные часто приходят выгрузками в файлах. Нужно уметь прочитать их, разобрать и записать обратно.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "python-api-requests",
+          "title": "Запросы к API (библиотека requests)",
+          "why": "Многие источники (рекламные кабинеты, CRM) отдают данные только через API.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "pandas-basics",
+          "title": "Основы pandas",
+          "why": "Удобный инструмент для небольших объёмов: быстро посмотреть, почистить и преобразовать таблицу.",
+          "duration": "2 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "«Поколение Python»: курс для начинающих (Stepik)",
+          "url": "https://stepik.org/course/58852",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Сотни задач с автопроверкой. Хорошо подходит тем, кто начинает с нуля.",
+          "verified": true
+        },
+        {
+          "title": "Kaggle Learn: Python",
+          "url": "https://www.kaggle.com/learn/python",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Короткий практический курс в браузере, ничего не нужно устанавливать.",
+          "verified": true
+        },
+        {
+          "title": "pandas: 10 minutes to pandas",
+          "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное быстрое введение: основные операции с таблицами на одной странице.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Сборщик курсов валют",
+        "description": "Скрипт забирает курсы валют за последний месяц из открытого API (например, Центробанка), приводит к единой таблице и сохраняет в CSV. При повторном запуске добавляет только новые дни."
+      }
+    },
+    {
+      "id": "sql-deep",
+      "title": "SQL на уровне профессионала",
+      "level": "start",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "sql-core",
+          "title": "SELECT, JOIN, GROUP BY, подзапросы",
+          "why": "SQL — главный рабочий инструмент. На собеседовании на инженера данных его проверяют в первую очередь.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "window-functions",
+          "title": "Оконные функции и CTE",
+          "why": "Без них не посчитать нарастающий итог, ранжирование или «предыдущее значение». Это любимая тема собеседований.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "ddl-dml",
+          "title": "Создание таблиц, вставка и обновление данных",
+          "why": "Инженер данных не только читает, но и создаёт таблицы, загружает и обновляет данные.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "query-plans",
+          "title": "Планы запросов и индексы",
+          "why": "Помогает понять, почему запрос работает час, и как сделать, чтобы он работал минуту.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Интерактивный тренажёр по SQL (Stepik)",
+          "url": "https://stepik.org/course/63054",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Задачи с автопроверкой от простых запросов до оконных функций.",
+          "verified": true
+        },
+        {
+          "title": "SQL-EX: упражнения по SQL",
+          "url": "https://sql-ex.ru/",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Старейший русскоязычный тренажёр с задачами разной сложности и рейтингом.",
+          "verified": true
+        },
+        {
+          "title": "PostgreSQL: оконные функции (учебник)",
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Короткое и точное объяснение оконных функций с примерами из официальной документации.",
+          "verified": true
+        },
+        {
+          "title": "Моргунов «PostgreSQL. Основы языка SQL» (Postgres Professional)",
+          "url": "https://postgrespro.ru/education/books/sqlprimer",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Бесплатная книга на русском, где SQL объясняется на одной учебной базе авиаперевозок.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Аналитика учебной базы",
+        "description": "Возьмите демо-базу авиаперевозок Postgres Pro и напишите 10 запросов: топ направлений по месяцам, загрузка рейсов, рост продаж месяц к месяцу через LAG, ранжирование аэропортов через RANK. Сохраните запросы с пояснениями в репозиторий."
+      }
+    },
+    {
+      "id": "engineering-tools",
+      "title": "Linux, Git и Docker",
+      "level": "start",
+      "duration": "3–4 недели",
+      "topics": [
+        {
+          "id": "git",
+          "title": "Git и GitHub",
+          "why": "Код конвейеров хранится в Git и проходит ревью, как любой другой код.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "linux-terminal",
+          "title": "Linux и командная строка",
+          "why": "Airflow, Spark и базы работают на Linux-серверах. Нужно уметь посмотреть логи и запустить скрипт.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "docker-basics",
+          "title": "Docker и Docker Compose",
+          "why": "Позволяет за пару минут поднять у себя PostgreSQL, Airflow или ClickHouse и экспериментировать без установки.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Pro Git (книга на русском)",
+          "url": "https://git-scm.com/book/ru/v2",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная бесплатная книга про Git. Для начала хватит первых трёх глав.",
+          "verified": true
+        },
+        {
+          "title": "Введение в Linux (Институт биоинформатики, Stepik)",
+          "url": "https://stepik.org/course/73",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Короткий практический курс по терминалу и работе с удалённым сервером.",
+          "verified": true
+        },
+        {
+          "title": "Docker: Get started",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное введение: контейнеры, образы, Compose.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Локальная песочница данных",
+        "description": "Напишите docker-compose.yml, который поднимает PostgreSQL и загружает в него CSV из проекта первого этапа. Всё запускается одной командой, инструкция в README."
+      }
+    },
+    {
+      "id": "dwh-modeling",
+      "title": "Хранилища данных и моделирование",
+      "level": "junior",
+      "duration": "1–1,5 месяца",
+      "topics": [
+        {
+          "id": "oltp-olap",
+          "title": "OLTP и OLAP: чем отличаются базы для приложений и для аналитики",
+          "why": "Объясняет, зачем вообще нужно отдельное хранилище и почему аналитические запросы нельзя гонять по базе сайта.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "dimensional-modeling",
+          "title": "Размерное моделирование: факты, измерения, схема «звезда»",
+          "why": "Самый распространённый способ организовать таблицы в хранилище. Про него спрашивают на каждом собеседовании.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "scd",
+          "title": "Медленно меняющиеся измерения (SCD)",
+          "why": "Как хранить историю: например, клиент переехал в другой город, а старые заказы должны остаться привязаны к старому.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "columnar-db",
+          "title": "Колоночные базы: ClickHouse",
+          "why": "ClickHouse — популярная в России аналитическая СУБД. Считает агрегаты по миллиардам строк за секунды.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "data-vault",
+          "title": "Data Vault и другие подходы",
+          "why": "Встречается в крупных компаниях, но на старте достаточно понимать, что такой подход существует.",
+          "duration": "1 неделя",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kimball Group: Dimensional Modeling Techniques",
+          "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Краткие статьи от создателей размерного моделирования: каждая техника на одной странице.",
+          "verified": true
+        },
+        {
+          "title": "Документация ClickHouse",
+          "url": "https://clickhouse.com/docs",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Подробная документация с быстрым стартом и учебными датасетами.",
+          "verified": true
+        },
+        {
+          "title": "Data Engineering Zoomcamp (DataTalksClub)",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Самый известный бесплатный курс по инженерии данных: видео, домашние задания и финальный проект.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Хранилище для интернет-магазина",
+        "description": "Спроектируйте схему «звезда»: факт продаж и измерения товаров, клиентов, дат. Нарисуйте схему (dbdiagram.io), создайте таблицы в PostgreSQL или ClickHouse и заполните их из сырых таблиц SQL-скриптами."
+      }
+    },
+    {
+      "id": "etl-orchestration",
+      "title": "ETL/ELT и оркестрация: Airflow и dbt",
+      "level": "junior",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "etl-elt",
+          "title": "ETL и ELT: принципы построения конвейеров",
+          "why": "Понимание, в каком порядке и где преобразовывать данные, определяет всю архитектуру конвейера.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "airflow",
+          "title": "Apache Airflow: DAG, операторы, расписание",
+          "why": "Самый популярный оркестратор: в нём описывают, какие задачи запускать, в каком порядке и что делать при сбое.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "dbt",
+          "title": "dbt: преобразования на SQL",
+          "why": "dbt превращает SQL-скрипты в проект с тестами, документацией и зависимостями. Быстро становится стандартом.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "idempotency",
+          "title": "Идемпотентность и инкрементальная загрузка",
+          "why": "Конвейер должен давать тот же результат при перезапуске и не грузить заново всё за 5 лет каждый день.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Apache Airflow: Fundamentals (официальный учебник)",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное введение: первый DAG, операторы, зависимости между задачами.",
+          "verified": true
+        },
+        {
+          "title": "Документация dbt: что такое dbt",
+          "url": "https://docs.getdbt.com/docs/introduction",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Понятное введение с объяснением, зачем dbt и как он вписывается в ELT.",
+          "verified": true
+        },
+        {
+          "title": "dbt Learn: бесплатные курсы",
+          "url": "https://learn.getdbt.com/",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальные курсы от создателей dbt. Начните с dbt Fundamentals.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Ежедневный конвейер на Airflow",
+        "description": "DAG в Airflow (в Docker Compose) каждый день забирает данные из открытого API, кладёт сырые данные в PostgreSQL, а dbt-модели строят из них витрину. Добавьте dbt-тесты на уникальность и пропуски. Перезапуск за тот же день не должен создавать дубли."
+      }
+    },
+    {
+      "id": "storage-cloud",
+      "title": "Форматы файлов, озёра данных и облака",
+      "level": "junior",
+      "duration": "3–4 недели",
+      "topics": [
+        {
+          "id": "parquet",
+          "title": "Колоночные форматы: Parquet",
+          "why": "Parquet в разы компактнее CSV и быстрее читается. Это стандарт хранения в озёрах данных.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "object-storage",
+          "title": "Объектные хранилища (S3 и совместимые)",
+          "why": "Озёра данных почти всегда строят на S3-подобном хранилище. Это основа облачной инфраструктуры данных.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "partitioning",
+          "title": "Партиционирование данных",
+          "why": "Если разложить данные по дням, запрос за вчера прочитает одну папку, а не все данные за пять лет.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "cloud-basics",
+          "title": "Основы облака (Yandex Cloud, AWS или GCP)",
+          "why": "Большинство компаний держит хранилища в облаке. Достаточно разобраться с одним провайдером.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Документация Apache Parquet",
+          "url": "https://parquet.apache.org/docs/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Объясняет, как устроен формат изнутри и почему он такой быстрый.",
+          "verified": true
+        },
+        {
+          "title": "Yandex Cloud: Object Storage",
+          "url": "https://yandex.cloud/ru/docs/storage/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Документация на русском по S3-совместимому хранилищу. Есть бесплатный стартовый грант.",
+          "verified": false
+        },
+        {
+          "title": "Data Engineering Zoomcamp: модуль про Data Lake",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Практика: загрузка данных в облачное хранилище и построение озера на реальном датасете такси Нью-Йорка.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Мини-озеро данных",
+        "description": "Скачайте открытый датасет (например, поездки такси NYC TLC), сконвертируйте в Parquet с разбивкой по месяцам и загрузите в S3-совместимое хранилище (Yandex Object Storage или локальный MinIO в Docker). Сравните размер и скорость чтения с CSV."
+      }
+    },
+    {
+      "id": "big-data",
+      "title": "Большие данные: Apache Spark",
+      "level": "middle",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "distributed-basics",
+          "title": "Принципы распределённой обработки",
+          "why": "Когда данные не помещаются на один компьютер, их обрабатывают на кластере. Нужно понимать, как это устроено.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "spark",
+          "title": "Apache Spark и PySpark: DataFrame API, Spark SQL",
+          "why": "Spark — главный инструмент для обработки терабайтов данных. Встречается почти в каждой вакансии уровня Middle.",
+          "duration": "4–5 недель",
+          "priority": "must"
+        },
+        {
+          "id": "spark-optimization",
+          "title": "Оптимизация Spark: партиции, shuffle, перекосы данных",
+          "why": "Отличает Middle от Junior: умение понять, почему задача упала по памяти или работает 5 часов.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "hadoop",
+          "title": "Экосистема Hadoop: HDFS, YARN, Hive",
+          "why": "Встречается в крупных компаниях. Достаточно понимать общие принципы.",
+          "duration": "1 неделя",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Spark: Quick Start",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное быстрое введение с примерами на Python.",
+          "verified": true
+        },
+        {
+          "title": "PySpark: Getting Started",
+          "url": "https://spark.apache.org/docs/latest/api/python/getting_started/index.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Руководство именно для Python-разработчиков, с интерактивными примерами.",
+          "verified": true
+        },
+        {
+          "title": "Data Engineering Zoomcamp: модуль про Spark",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Batch-обработка на Spark на реальных данных, с видео и домашними заданиями.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Обработка большого датасета на PySpark",
+        "description": "Возьмите датасет на несколько гигабайт (поездки такси за год). На PySpark посчитайте агрегаты по районам и часам, объедините со справочником районов, сохраните результат в Parquet. Опишите в README, как вы ускоряли задачу."
+      }
+    },
+    {
+      "id": "streaming-quality",
+      "title": "Потоковая обработка и качество данных",
+      "level": "middle",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "kafka",
+          "title": "Apache Kafka: топики, продюсеры, консьюмеры",
+          "why": "Kafka передаёт события в реальном времени: клики, платежи, логи. Используется почти во всех крупных компаниях.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "stream-processing",
+          "title": "Потоковая обработка (Spark Structured Streaming, Flink)",
+          "why": "Нужна, когда ждать ночной загрузки нельзя: антифрод, рекомендации, мониторинг.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "data-quality",
+          "title": "Тесты и мониторинг качества данных",
+          "why": "Ошибка в данных незаметна, пока директор не увидит в отчёте странную цифру. Автоматические проверки ловят её раньше.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "lakehouse",
+          "title": "Lakehouse: Delta Lake, Apache Iceberg",
+          "why": "Современный подход, совмещающий озеро и хранилище. Полезно знать, о чём идёт речь в архитектурных обсуждениях.",
+          "duration": "1 неделя",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Apache Kafka: Quickstart",
+          "url": "https://kafka.apache.org/quickstart",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное быстрое начало: поднять Kafka и отправить первые сообщения за 15 минут.",
+          "verified": true
+        },
+        {
+          "title": "Confluent Developer: бесплатные курсы по Kafka",
+          "url": "https://developer.confluent.io/courses/",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Короткие видеокурсы от создателей Kafka: от основ до потоковой обработки.",
+          "verified": true
+        },
+        {
+          "title": "Документация Great Expectations",
+          "url": "https://docs.greatexpectations.io/docs/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Популярная open-source библиотека для проверок качества данных.",
+          "verified": true
+        },
+        {
+          "title": "Рейс, Хаусли «Fundamentals of Data Engineering»",
+          "url": "https://www.oreilly.com/library/view/fundamentals-of-data-engineering/9781098108298/",
+          "type": "book",
+          "lang": "en",
+          "free": false,
+          "why": "Лучшая обзорная книга о профессии: жизненный цикл данных, архитектура, выбор инструментов.",
+          "verified": false
+        }
+      ],
+      "project": {
+        "title": "Поток событий в реальном времени",
+        "description": "Генератор на Python отправляет в Kafka события «просмотр» и «покупка». Консьюмер считает конверсию по минутам и пишет в ClickHouse. Добавьте проверки: нет пустых id, время события не из будущего. Всё поднимается через Docker Compose."
+      }
+    }
+  ],
+  "mistakes": [
+    "Начинать со Spark и Kafka, не умея уверенно писать SQL. Большая часть работы — это SQL.",
+    "Учить десяток инструментов поверхностно. Лучше один оркестратор и одна СУБД, но глубоко.",
+    "Делать проекты на игрушечных данных из 100 строк. Берите реальные открытые датасеты.",
+    "Не думать о повторных запусках: конвейер, который создаёт дубли при перезапуске, — главный враг инженера данных.",
+    "Игнорировать моделирование данных. Без него хранилище быстро превращается в свалку таблиц."
+  ],
+  "canSkip": [
+    "Hadoop MapReduce в деталях: сегодня его заменил Spark.",
+    "Машинное обучение: это зона Data Scientist.",
+    "Все облака сразу: достаточно одного.",
+    "Scala и Java: на старте хватит Python и SQL.",
+    "Kubernetes: пригодится позже, если пойдёте в сторону платформы данных."
+  ],
+  "jobReady": {
+    "portfolio": [
+      "Проект с конвейером end-to-end: источник → Airflow → хранилище → витрина, всё в Docker Compose",
+      "Схема хранилища (звезда) с описанием, почему выбрана такая структура",
+      "Набор сложных SQL-запросов с оконными функциями",
+      "README с диаграммой архитектуры и инструкцией запуска"
+    ],
+    "interviewQuestions": [
+      "Чем ETL отличается от ELT? Когда что выбрать?",
+      "Чем OLTP отличается от OLAP? Зачем нужно отдельное хранилище?",
+      "Что такое таблица фактов и таблица измерений? Что такое SCD type 2?",
+      "Как найти и удалить дубликаты в таблице одним запросом?",
+      "Задача на оконные функции: топ-3 товара в каждой категории",
+      "Что делать, если задача в Airflow упала ночью? Как сделать её идемпотентной?",
+      "Чем Parquet лучше CSV для аналитики?",
+      "Что такое партиционирование и зачем оно нужно?"
+    ]
+  },
+  "related": [
+    {
+      "slug": "data-analyst",
+      "note": "Частый путь в профессию: аналитик, которому стало интереснее строить конвейеры, чем отчёты."
+    },
+    {
+      "slug": "data-scientist",
+      "note": "Если захочется строить модели. Сильная инженерная база — большое преимущество в ML."
+    },
+    {
+      "slug": "backend",
+      "note": "Общие навыки: Python, SQL, Docker. Переход возможен в обе стороны."
+    },
+    {
+      "slug": "devops",
+      "note": "Если больше тянет к инфраструктуре: DataOps и платформы данных."
+    }
+  ]
+}

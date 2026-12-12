@@ -1,0 +1,92 @@
+---
+// Главная страница: поиск и карточки всех профессий.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProfessionCard from '../components/ProfessionCard.astro';
+import { url } from '../lib/site.js';
+
+const professions = (await getCollection('professions')).sort((a, b) => a.data.order - b.data.order);
+
+// Данные для поиска по темам: название темы и ссылка на неё
+const searchData = {
+  topics: professions.flatMap((p) =>
+    p.data.stages.flatMap((s) =>
+      s.topics.map((t) => ({
+        title: t.title,
+        profession: p.data.title,
+        href: url(`${p.id}/#topic-${t.id}`),
+      })),
+    ),
+  ),
+};
+---
+
+<Base>
+  <section class="hero">
+    <h1>Роадмапы по IT-профессиям</h1>
+    <p class="lead">
+      Выберите профессию и получите пошаговый план: что учить, в каком порядке, зачем, сколько времени уйдёт
+      и где учить, чаще всего бесплатно. Отмечайте пройденные темы, прогресс сохранится в браузере.
+    </p>
+    <label class="search">
+      <span class="visually-hidden">Поиск по профессиям и темам</span>
+      <input
+        type="search"
+        data-search
+        placeholder="Поиск: «SQL», «Docker», «аналитик»…"
+        autocomplete="off"
+      />
+    </label>
+  </section>
+
+  <section class="topic-results" hidden>
+    <h2>Темы</h2>
+    <ul data-topic-results></ul>
+  </section>
+
+  <section>
+    <h2 class="visually-hidden">Профессии</h2>
+    <div class="grid">
+      {professions.map((p) => <ProfessionCard slug={p.id} data={p.data} />)}
+    </div>
+    <p class="muted" data-search-empty hidden>
+      Ничего не нашлось. Попробуйте другое слово или <a href={url('contribute/')}>предложите новую профессию</a>.
+    </p>
+  </section>
+
+  <script is:inline type="application/json" id="search-data" set:html={JSON.stringify(searchData)} />
+  <script>
+    import '../scripts/search.js';
+  </script>
+</Base>
+
+<style>
+  .hero {
+    padding: 3rem 0 1.5rem;
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 680px;
+  }
+  .search input {
+    width: 100%;
+    max-width: 560px;
+    font-size: 1.05rem;
+    padding: 0.75rem 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .topic-results h2 {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+  .topic-results ul {
+    columns: 2 280px;
+    padding-left: 1.25rem;
+  }
+</style>

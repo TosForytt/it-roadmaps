@@ -1,0 +1,625 @@
+{
+  "title": "Fullstack-разработчик",
+  "icon": "🧩",
+  "order": 3,
+  "summary": "Делает приложение целиком: и интерфейс в браузере, и сервер с базой данных. Востребован в стартапах и небольших командах.",
+  "about": {
+    "what": "Fullstack-разработчик может в одиночку довести фичу от кнопки на экране до записи в базу данных. Это удобно для стартапов и небольших команд, где нет отдельных фронтенд- и бэкенд-разработчиков. Обратная сторона: учить нужно больше, а глубина в каждой области обычно меньше, чем у узкого специалиста. Самый частый стек — JavaScript/TypeScript на обеих сторонах (React + Node.js), его мы и берём в этом роадмапе: один язык снижает порог входа.",
+    "tasks": [
+      "Делать фичи целиком: интерфейс, API, схему базы данных",
+      "Проектировать API так, чтобы им было удобно пользоваться с фронтенда",
+      "Настраивать авторизацию и права доступа",
+      "Деплоить приложение и следить за его работой",
+      "Быстро делать прототипы и MVP для проверки идей",
+      "Разбираться с багами на любом уровне системы"
+    ],
+    "confusedWith": [
+      {
+        "slug": "frontend",
+        "difference": "специализируется только на интерфейсе и обычно разбирается в нём глубже."
+      },
+      {
+        "slug": "backend",
+        "difference": "специализируется на сервере, базах данных и производительности."
+      },
+      {
+        "slug": "devops",
+        "difference": "отвечает за инфраструктуру и CI/CD. Fullstack обычно умеет задеплоить своё приложение, но не строит платформу для всей компании."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "web-foundations",
+      "title": "Основы веба: HTML, CSS, JavaScript",
+      "level": "start",
+      "duration": "3–4 месяца",
+      "topics": [
+        {
+          "id": "html-css-fs",
+          "title": "HTML, CSS, Flexbox, Grid, адаптивность",
+          "why": "Без вёрстки не сделать интерфейс, даже если потом вы будете брать готовые компоненты.",
+          "duration": "1,5 месяца",
+          "priority": "must"
+        },
+        {
+          "id": "js-core-fs",
+          "title": "JavaScript: синтаксис, функции, объекты, массивы",
+          "why": "Это основной язык роадмапа: на нём будут и фронтенд, и бэкенд.",
+          "duration": "1,5 месяца",
+          "priority": "must"
+        },
+        {
+          "id": "js-dom-async-fs",
+          "title": "DOM, события, промисы, async/await, fetch",
+          "why": "Асинхронность пригодится везде: и в браузере при запросах к API, и на сервере при работе с базой.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "http-fs",
+          "title": "Как устроен веб: HTTP, клиент и сервер",
+          "why": "Fullstack-разработчик стоит по обе стороны HTTP-запроса и должен понимать его досконально.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Odin Project: Foundations",
+          "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатная программа, созданная именно для будущих fullstack-разработчиков: HTML, CSS, JS, Git и проекты.",
+          "verified": true
+        },
+        {
+          "title": "Современный учебник JavaScript (learn.javascript.ru)",
+          "url": "https://learn.javascript.ru/",
+          "type": "article",
+          "lang": "ru",
+          "free": true,
+          "why": "Подробный учебник на русском с задачами: от основ до промисов и работы с DOM.",
+          "verified": true
+        },
+        {
+          "title": "Дока: HTML, CSS, JavaScript",
+          "url": "https://doka.guide/js/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Понятный справочник на русском: удобно быстро вспомнить свойство или метод.",
+          "verified": true
+        },
+        {
+          "title": "MDN: Обзор протокола HTTP",
+          "url": "https://developer.mozilla.org/ru/docs/Web/HTTP/Overview",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Самый надёжный справочник по вебу. Объясняет запросы, ответы и заголовки.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Интерактивная страница с данными из API",
+        "description": "Адаптивная страница, которая загружает данные из открытого API (например, список стран REST Countries), показывает их карточками, умеет искать и фильтровать. Опубликуйте на GitHub Pages."
+      }
+    },
+    {
+      "id": "dev-tools-fs",
+      "title": "Git, терминал и npm",
+      "level": "start",
+      "duration": "2–3 недели",
+      "topics": [
+        {
+          "id": "git-fs",
+          "title": "Git и GitHub",
+          "why": "Без Git невозможно работать в команде и показывать свои проекты работодателю.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "terminal-fs",
+          "title": "Командная строка и основы Linux",
+          "why": "Пригодится и для запуска проекта локально, и для работы на сервере при деплое.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "npm-fs",
+          "title": "npm, package.json, Vite",
+          "why": "Все JS-проекты, и фронтенд, и бэкенд, управляют зависимостями через npm.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Pro Git (книга на русском)",
+          "url": "https://git-scm.com/book/ru/v2",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная бесплатная книга про Git. Для начала хватит первых трёх глав.",
+          "verified": true
+        },
+        {
+          "title": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org/?locale=ru_RU",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Интерактивная визуальная игра, помогающая понять ветки, merge и rebase.",
+          "verified": true
+        },
+        {
+          "title": "Введение в Linux (Институт биоинформатики, Stepik)",
+          "url": "https://stepik.org/course/73",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Короткий практический курс по терминалу и работе с удалённым сервером.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Проект в Git с нормальной историей",
+        "description": "Перенесите проект прошлого этапа на Vite, разбейте на модули, ведите разработку в ветках с Pull Request, напишите README с инструкцией запуска."
+      }
+    },
+    {
+      "id": "frontend-fs",
+      "title": "Фронтенд: React и TypeScript",
+      "level": "junior",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "react-fs",
+          "title": "React: компоненты, состояние, хуки",
+          "why": "Самый популярный способ строить интерфейсы. Знание React открывает больше всего вакансий.",
+          "duration": "1,5 месяца",
+          "priority": "must"
+        },
+        {
+          "id": "router-fs",
+          "title": "Маршрутизация и формы",
+          "why": "Любое настоящее приложение — это несколько страниц и формы для ввода данных.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "typescript-fs",
+          "title": "TypeScript",
+          "why": "Общие типы на фронтенде и бэкенде ловят ошибки на стыке API ещё до запуска.",
+          "duration": "3 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "React: официальная документация (на русском)",
+          "url": "https://ru.react.dev/learn",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Бесплатный учебник от команды React с интерактивными примерами.",
+          "verified": true
+        },
+        {
+          "title": "The Odin Project: React",
+          "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Курс с упором на проекты, часть fullstack-программы того же автора.",
+          "verified": true
+        },
+        {
+          "title": "The TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальный учебник TypeScript, читается последовательно, как книга.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Трекер привычек на React + TypeScript",
+        "description": "Приложение, где можно создать привычки, отмечать выполнение по дням и смотреть статистику. Несколько страниц, формы с валидацией, данные пока хранятся в localStorage. На следующих этапах подключим к нему свой сервер."
+      }
+    },
+    {
+      "id": "backend-node",
+      "title": "Бэкенд на Node.js",
+      "level": "junior",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "node-basics",
+          "title": "Node.js: модули, файловая система, событийная модель",
+          "why": "Node.js позволяет запускать JavaScript на сервере. Тот же язык — меньше переключений.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "express-api",
+          "title": "REST API на Express (или Fastify)",
+          "why": "Express — самый распространённый фреймворк для API на Node.js. Простой и хорошо документированный.",
+          "duration": "3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "validation-errors-fs",
+          "title": "Валидация данных и обработка ошибок",
+          "why": "Сервер должен вежливо отказать на неверные данные, а не упасть.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "api-design-fs",
+          "title": "Проектирование API",
+          "why": "Fullstack сам себе заказчик API, и хорошо спроектированное API экономит время на фронтенде.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Node.js Learn",
+          "url": "https://nodejs.org/learn",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальные руководства по Node.js: от первого скрипта до асинхронности и работы с файлами.",
+          "verified": true
+        },
+        {
+          "title": "The Odin Project: NodeJS",
+          "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Практический курс: Express, базы данных, авторизация и проекты.",
+          "verified": true
+        },
+        {
+          "title": "Документация Express",
+          "url": "https://expressjs.com/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Короткая официальная документация: маршруты, middleware, обработка ошибок.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "API для трекера привычек",
+        "description": "Напишите на Express REST API для приложения прошлого этапа: CRUD привычек и отметок, валидация, понятные коды ошибок. Пока данные можно хранить в памяти. Подключите фронтенд к своему API вместо localStorage."
+      }
+    },
+    {
+      "id": "databases-fs",
+      "title": "Базы данных: SQL, PostgreSQL, ORM",
+      "level": "junior",
+      "duration": "1,5 месяца",
+      "topics": [
+        {
+          "id": "sql-fs",
+          "title": "SQL: запросы, JOIN, агрегации",
+          "why": "Данные приложения хранятся в базе. SQL нужен, даже если вы работаете через ORM.",
+          "duration": "3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "schema-fs",
+          "title": "Проектирование схемы и миграции",
+          "why": "Схема базы данных живёт дольше кода. Миграции позволяют менять её безопасно.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "orm-fs",
+          "title": "ORM: Prisma или Drizzle",
+          "why": "Позволяет работать с базой из TypeScript с подсказками типов и автогенерацией запросов.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Интерактивный тренажёр по SQL (Stepik)",
+          "url": "https://stepik.org/course/63054",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Много задач с автопроверкой прямо в браузере.",
+          "verified": true
+        },
+        {
+          "title": "Моргунов «PostgreSQL. Основы языка SQL» (Postgres Professional)",
+          "url": "https://postgrespro.ru/education/books/sqlprimer",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Бесплатная книга на русском от разработчиков PostgreSQL.",
+          "verified": true
+        },
+        {
+          "title": "Prisma: Getting Started",
+          "url": "https://www.prisma.io/docs/getting-started",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Пошаговое руководство по популярной ORM для TypeScript с отличной документацией.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Трекер привычек с базой данных",
+        "description": "Подключите к API PostgreSQL через Prisma: таблицы пользователей, привычек и отметок, миграции, начальные данные (seed). Добавьте эндпоинт статистики с агрегацией по неделям."
+      }
+    },
+    {
+      "id": "auth-deploy-fs",
+      "title": "Авторизация, безопасность и деплой",
+      "level": "junior",
+      "duration": "1–1,5 месяца",
+      "topics": [
+        {
+          "id": "auth-fs",
+          "title": "Регистрация и вход: хеширование паролей, сессии, JWT, cookies",
+          "why": "Почти в каждом приложении есть аккаунты. Ошибка здесь — это утечка данных пользователей.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "web-security-fs",
+          "title": "CORS, XSS, CSRF, SQL-инъекции",
+          "why": "Fullstack-разработчик отвечает за безопасность с обеих сторон, поэтому должен знать главные атаки.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "docker-fs",
+          "title": "Docker и Docker Compose",
+          "why": "Позволяет запустить фронтенд, бэкенд и базу одной командой, на любом компьютере и сервере.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "ci-deploy-fs",
+          "title": "CI/CD и деплой в облако",
+          "why": "Работающая ссылка на приложение в портфолио ценится намного выше, чем просто код.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "OWASP Cheat Sheet: Session Management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Конкретные рекомендации, как правильно хранить сессии и токены. Используется как чек-лист.",
+          "verified": true
+        },
+        {
+          "title": "MDN: HTTP-куки",
+          "url": "https://developer.mozilla.org/ru/docs/Web/HTTP/Guides/Cookies",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Объясняет, как работают cookies и флаги HttpOnly, Secure, SameSite.",
+          "verified": true
+        },
+        {
+          "title": "Docker: Get started",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное введение в контейнеры и Compose.",
+          "verified": true
+        },
+        {
+          "title": "Документация GitHub Actions",
+          "url": "https://docs.github.com/ru/actions",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная документация на русском с готовыми шаблонами для Node.js.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Трекер привычек с аккаунтами в продакшене",
+        "description": "Добавьте регистрацию и вход (пароли через bcrypt, токен в HttpOnly-cookie), у каждого пользователя свои привычки. Упакуйте всё в Docker Compose, настройте CI с тестами и задеплойте. Ссылку на работающее приложение — в README."
+      }
+    },
+    {
+      "id": "nextjs-testing-fs",
+      "title": "Fullstack-фреймворк и тестирование",
+      "level": "middle",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "nextjs-fs",
+          "title": "Next.js: серверные компоненты, API-маршруты, рендеринг",
+          "why": "Next.js объединяет фронтенд и бэкенд в одном проекте и часто встречается в fullstack-вакансиях.",
+          "duration": "1 месяц",
+          "priority": "must"
+        },
+        {
+          "id": "testing-fs",
+          "title": "Тесты: юнит, интеграционные, E2E",
+          "why": "Fullstack меняет код в нескольких местах сразу. Без тестов легко сломать то, чего не трогал.",
+          "duration": "3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "caching-fs",
+          "title": "Кэширование на клиенте и сервере",
+          "why": "Помогает приложению быстро отвечать и не нагружать базу.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Next.js Learn",
+          "url": "https://nextjs.org/learn",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальный курс: полноценное fullstack-приложение с базой данных и авторизацией.",
+          "verified": true
+        },
+        {
+          "title": "Vitest: Getting Started",
+          "url": "https://vitest.dev/guide/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Быстрый тест-раннер, который одинаково хорошо работает для фронтенда и Node.js.",
+          "verified": true
+        },
+        {
+          "title": "Playwright: Getting Started",
+          "url": "https://playwright.dev/docs/intro",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Удобный инструмент E2E-тестов: проверяет приложение целиком, глазами пользователя.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "SaaS-приложение на Next.js",
+        "description": "Небольшой сервис (например, сокращатель ссылок с личным кабинетом или доска задач для команды) на Next.js с базой, авторизацией и ролями. Юнит-тесты на бизнес-логику и 3 E2E-сценария. Деплой и CI."
+      }
+    },
+    {
+      "id": "architecture-fs",
+      "title": "Архитектура и масштабирование",
+      "level": "middle",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "system-design-fs",
+          "title": "Проектирование систем",
+          "why": "На уровне Middle нужно уметь объяснить, как приложение выдержит рост в 10–100 раз.",
+          "duration": "1–2 месяца",
+          "priority": "must"
+        },
+        {
+          "id": "realtime-fs",
+          "title": "WebSocket и real-time",
+          "why": "Чаты, уведомления и совместное редактирование требуют двусторонней связи с сервером.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "queues-fs",
+          "title": "Очереди и фоновые задачи",
+          "why": "Тяжёлую работу (письма, обработку файлов) выносят из запроса, чтобы пользователь не ждал.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "observability-fs",
+          "title": "Логи, мониторинг, отслеживание ошибок",
+          "why": "Без них вы узнаете о проблеме от пользователей, а не от системы.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "The System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Самый популярный бесплатный конспект по проектированию систем, с задачами.",
+          "verified": true
+        },
+        {
+          "title": "roadmap.sh: Full Stack Developer",
+          "url": "https://roadmap.sh/full-stack",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Карта профессии с короткими статьями по каждой теме. Помогает найти пробелы.",
+          "verified": true
+        },
+        {
+          "title": "Refactoring.Guru: паттерны проектирования",
+          "url": "https://refactoring.guru/ru/design-patterns",
+          "type": "article",
+          "lang": "ru",
+          "free": true,
+          "why": "Паттерны с иллюстрациями и примерами на TypeScript. Понятнее классических книг.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Real-time функция и разбор архитектуры",
+        "description": "Добавьте в SaaS-приложение уведомления в реальном времени через WebSocket и фоновую задачу (например, еженедельный отчёт на почту). Нарисуйте в README схему архитектуры и опишите, что изменится при росте нагрузки в 100 раз."
+      }
+    }
+  ],
+  "mistakes": [
+    "Пытаться учить фронтенд и бэкенд одновременно с первого дня. Сначала уверенный JavaScript, потом React, потом сервер.",
+    "Использовать разные языки на фронтенде и бэкенде на старте. Один язык экономит месяцы.",
+    "Пропускать базы данных и безопасность, потому что «фреймворк всё сделает».",
+    "Делать много маленьких учебных проектов вместо одного большого, который развивается от этапа к этапу.",
+    "Хранить пароли в открытом виде и секреты в коде на GitHub."
+  ],
+  "canSkip": [
+    "Микросервисы и Kubernetes: это уровень Middle+ и выше.",
+    "GraphQL: разберётесь, когда встретите в проекте.",
+    "Второй бэкенд-язык (Python, Go) до первой работы.",
+    "Vue, Angular и Svelte, если выбран React.",
+    "NoSQL-базы: на старте хватит PostgreSQL."
+  ],
+  "jobReady": {
+    "portfolio": [
+      "Одно большое приложение, задеплоенное и доступное по ссылке: React + Node.js + PostgreSQL + авторизация",
+      "README со схемой архитектуры, инструкцией запуска через Docker Compose и скриншотами",
+      "Тесты и CI на GitHub Actions",
+      "1–2 проекта поменьше, показывающих отдельные навыки: real-time, работа с внешним API"
+    ],
+    "interviewQuestions": [
+      "Что происходит от клика по кнопке «Сохранить» до записи в базу данных?",
+      "Чем отличаются аутентификация и авторизация? Где хранить токен на клиенте?",
+      "Что такое CORS и зачем он нужен?",
+      "Как защититься от XSS и SQL-инъекций?",
+      "Что такое event loop в браузере и в Node.js?",
+      "Как бы вы спроектировали схему базы данных для блога с комментариями и лайками?",
+      "Чем SSR отличается от CSR? Когда что выбрать?",
+      "Как ускорить медленную страницу: что проверите на фронтенде и на бэкенде?"
+    ]
+  },
+  "related": [
+    {
+      "slug": "backend",
+      "note": "Если хочется глубже уйти в сервер, производительность и архитектуру."
+    },
+    {
+      "slug": "frontend",
+      "note": "Если больше нравится работать с интерфейсами и UX."
+    },
+    {
+      "slug": "devops",
+      "note": "Если понравилось настраивать деплой, CI/CD и инфраструктуру."
+    },
+    {
+      "slug": "product-manager",
+      "note": "Опыт создания продуктов целиком — хорошая база для перехода в продакт-менеджмент."
+    }
+  ]
+}

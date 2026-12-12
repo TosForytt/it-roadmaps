@@ -1,0 +1,61 @@
+# Сборка и публикация сайта на GitHub Pages.
+# Запускается при каждом push в ветку main и вручную (кнопка Run workflow).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Права, которые нужны для публикации на Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Если запущено несколько деплоев подряд, выполнится только последний
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код репозитория
+        uses: actions/checkout@v4
+
+      - name: Узнать адрес сайта на GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Установить зависимости
+        run: npm install
+
+      - name: Собрать сайт
+        run: npm run build
+        env:
+          # Например: https://ivan.github.io и /it-roadmaps
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Упаковать папку dist для Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Опубликовать
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,46 @@
+---
+// Один ресурс: название-ссылка, метки и пояснение «почему именно он».
+import { TYPE } from '../lib/site.js';
+
+const { resource: r } = Astro.props;
+---
+
+<li class="resource" data-resource data-free={String(r.free)} data-lang={r.lang} data-type={r.type}>
+  <div class="resource-head">
+    <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<span class="visually-hidden"> (откроется в новой вкладке)</span> ↗</a>
+  </div>
+  <div class="resource-tags">
+    <span class="badge">{TYPE[r.type]}</span>
+    <span class="badge">{r.lang.toUpperCase()}</span>
+    {r.free ? <span class="badge badge-free">бесплатно</span> : <span class="badge badge-paid">платно</span>}
+    {!r.verified && (
+      <span class="badge badge-unverified" title="Ссылку не удалось проверить при добавлении">не проверено</span>
+    )}
+  </div>
+  <p class="resource-why">{r.why}</p>
+</li>
+
+<style>
+  .resource {
+    list-style: none;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .resource:first-child {
+    border-top: none;
+  }
+  .resource-head a {
+    font-weight: 600;
+  }
+  .resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.35rem 0;
+  }
+  .resource-why {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+</style>

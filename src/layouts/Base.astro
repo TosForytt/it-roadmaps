@@ -1,0 +1,80 @@
+---
+// Общий каркас каждой страницы: <head> с SEO, шапка, подвал.
+// Использование: <Base title="..." description="...">...</Base>
+import '../styles/global.css';
+import { SITE_NAME, SITE_DESCRIPTION, REPO_URL, url } from '../lib/site.js';
+
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url('og-image.png'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="sitemap" href={url('sitemap.xml')} />
+
+    <!-- Open Graph: как ссылка выглядит в Telegram, VK и соцсетях -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Ставим тему до отрисовки, чтобы страница не мигала белым -->
+    <script is:inline>
+      (function () {
+        var theme = null;
+        try {
+          theme = JSON.parse(localStorage.getItem('theme'));
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href={url('')}>🗺️ {SITE_NAME}</a>
+        <nav class="nav" aria-label="Основное меню">
+          <a class="nav-home" href={url('')}>Профессии</a>
+          <a href={url('contribute/')}>Предложить ресурс</a>
+          <button class="btn icon-btn" type="button" data-theme-toggle aria-label="Сменить тему">🌙</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Контент открыт и живёт в
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">репозитории на GitHub</a>.
+          Нашли ошибку или битую ссылку? <a href={url('contribute/')}>Предложите правку</a>.
+        </p>
+        <p>Прогресс хранится только в вашем браузере, аккаунт не нужен.</p>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/theme.js';
+    </script>
+  </body>
+</html>

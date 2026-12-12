@@ -1,0 +1,654 @@
+{
+  "title": "Frontend-разработчик",
+  "icon": "🎨",
+  "order": 2,
+  "summary": "Делает то, что пользователь видит и с чем взаимодействует в браузере: страницы, кнопки, формы, анимации. Превращает макет дизайнера в работающий интерфейс.",
+  "about": {
+    "what": "Frontend-разработчик отвечает за всё, что происходит в браузере. Дизайнер рисует макет, бэкенд отдаёт данные, а фронтенд собирает из этого живой интерфейс: страница должна быстро загружаться, одинаково выглядеть на телефоне и ноутбуке, понятно реагировать на действия и быть удобной для людей с особыми потребностями. Основа профессии — HTML, CSS и JavaScript. Поверх них почти везде используют фреймворк, чаще всего React.",
+    "tasks": [
+      "Верстать страницы по макетам из Figma, адаптивно для любых экранов",
+      "Писать интерактивные компоненты: формы, фильтры, модальные окна, корзину",
+      "Получать данные с сервера через API и показывать их пользователю",
+      "Следить за скоростью загрузки и плавностью интерфейса",
+      "Делать интерфейс доступным: клавиатура, скринридеры, контраст",
+      "Писать тесты на компоненты и пользовательские сценарии"
+    ],
+    "confusedWith": [
+      {
+        "slug": "backend",
+        "difference": "пишет серверную часть, которую пользователь не видит. Фронтенд получает от бэкенда данные через API и показывает их."
+      },
+      {
+        "slug": "fullstack",
+        "difference": "делает и фронтенд, и бэкенд, но обычно в каждой части не так глубоко, как узкий специалист."
+      },
+      {
+        "slug": "mobile",
+        "difference": "делает нативные приложения для iOS и Android. Фронтенд работает в браузере, хотя с React Native эти миры пересекаются."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "html-css",
+      "title": "HTML и CSS",
+      "level": "start",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "html-semantics",
+          "title": "Семантический HTML: теги, формы, таблицы",
+          "why": "HTML — скелет страницы. Правильные теги помогают поисковикам, скринридерам и вам самим через полгода.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "css-basics",
+          "title": "Основы CSS: селекторы, каскад, блочная модель",
+          "why": "Без понимания каскада и box model стили будут «ломаться» непредсказуемо, а вы — гадать, почему.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "flexbox-grid",
+          "title": "Flexbox и Grid",
+          "why": "Современные способы раскладывать элементы на странице. На них держится почти любая вёрстка.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "responsive",
+          "title": "Адаптивная вёрстка и медиазапросы",
+          "why": "Больше половины пользователей заходит с телефона. Сайт обязан хорошо выглядеть на любом экране.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "css-preprocessors",
+          "title": "Препроцессоры (Sass) и методологии (БЭМ)",
+          "why": "Помогают держать большие стили в порядке. Встречаются в проектах, но учить их стоит после основ.",
+          "duration": "3–4 дня",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Дока: HTML и CSS",
+          "url": "https://doka.guide/css/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Документация для разработчиков на человеческом русском языке, с живыми примерами. Есть разделы по HTML, CSS и JS.",
+          "verified": true
+        },
+        {
+          "title": "freeCodeCamp: Responsive Web Design",
+          "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатный курс, где вы верстаете небольшие проекты прямо в браузере и сразу видите результат.",
+          "verified": true
+        },
+        {
+          "title": "Flexbox Froggy",
+          "url": "https://flexboxfroggy.com/#ru",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Игра, где лягушек нужно рассадить на кувшинки с помощью flexbox. Свойства запоминаются за полчаса.",
+          "verified": true
+        },
+        {
+          "title": "Grid Garden",
+          "url": "https://cssgridgarden.com/#ru",
+          "type": "practice",
+          "lang": "ru",
+          "free": true,
+          "why": "Такая же игра для CSS Grid: поливаете грядки, а заодно учите сетки.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Адаптивный лендинг",
+        "description": "Сверстайте одностраничный сайт (например, кофейни или своего хобби): шапка с меню, блоки услуг, галерея на Grid, форма обратной связи. Он должен хорошо выглядеть на экранах 375, 768 и 1440 px. Опубликуйте на GitHub Pages."
+      }
+    },
+    {
+      "id": "js-basics",
+      "title": "Основы JavaScript",
+      "level": "start",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "js-syntax",
+          "title": "Переменные, типы, условия, циклы, функции",
+          "why": "JavaScript — единственный язык, который понимает браузер. Без него страница не умеет реагировать на действия пользователя.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "js-objects-arrays",
+          "title": "Объекты, массивы и их методы (map, filter, reduce)",
+          "why": "Данные с сервера приходят массивами объектов. Нужно уметь их фильтровать, сортировать и преобразовывать.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "js-scope-closures",
+          "title": "Область видимости, замыкания, this",
+          "why": "Частая причина странных багов и любимая тема собеседований.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "js-modern",
+          "title": "Современный синтаксис: деструктуризация, spread, модули",
+          "why": "На этом синтаксисе написан весь современный код и документация фреймворков.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Современный учебник JavaScript (learn.javascript.ru)",
+          "url": "https://learn.javascript.ru/",
+          "type": "article",
+          "lang": "ru",
+          "free": true,
+          "why": "Лучший учебник по JavaScript на русском: подробно, с задачами после каждой главы.",
+          "verified": true
+        },
+        {
+          "title": "Основы JavaScript (Хекслет, бесплатный курс)",
+          "url": "https://ru.hexlet.io/programs/javascript-basics-free",
+          "type": "course",
+          "lang": "ru",
+          "free": true,
+          "why": "Короткие уроки с практикой в браузере. Подходит, если учебник кажется слишком объёмным.",
+          "verified": true
+        },
+        {
+          "title": "Eloquent JavaScript",
+          "url": "https://eloquentjavascript.net/",
+          "type": "book",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатная книга, которая учит не только синтаксису, но и мышлению программиста.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Калькулятор и список дел в консоли браузера",
+        "description": "Напишите набор функций: калькулятор чаевых, фильтр списка товаров по цене и категории, подсчёт статистики по массиву оценок. Покройте их простыми проверками через console.assert."
+      }
+    },
+    {
+      "id": "dom-async",
+      "title": "DOM, события и работа с сервером",
+      "level": "start",
+      "duration": "1–1,5 месяца",
+      "topics": [
+        {
+          "id": "dom",
+          "title": "DOM: поиск и изменение элементов",
+          "why": "Так JavaScript «трогает» страницу: добавляет карточки, меняет текст, прячет блоки.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "events",
+          "title": "События и делегирование",
+          "why": "Клики, ввод текста, отправка формы — всё это события. Делегирование экономит код и память.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "async-js",
+          "title": "Асинхронность: промисы, async/await, event loop",
+          "why": "Запросы к серверу занимают время, и страница не должна зависать. Event loop спрашивают почти на каждом собеседовании.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "fetch-api",
+          "title": "fetch и работа с REST API",
+          "why": "Почти любое приложение получает данные с сервера. Нужно уметь отправить запрос и обработать ошибки.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "web-storage",
+          "title": "localStorage и формы",
+          "why": "Позволяют запомнить настройки пользователя без сервера, как отметки на этом сайте.",
+          "duration": "3–4 дня",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "learn.javascript.ru: Браузер — документ, события, интерфейсы",
+          "url": "https://learn.javascript.ru/document",
+          "type": "article",
+          "lang": "ru",
+          "free": true,
+          "why": "Вторая часть учебника: DOM, события и формы с задачами.",
+          "verified": true
+        },
+        {
+          "title": "MDN: Использование Fetch",
+          "url": "https://developer.mozilla.org/ru/docs/Web/API/Fetch_API/Using_Fetch",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальное объяснение fetch с примерами отправки данных и обработки ошибок.",
+          "verified": true
+        },
+        {
+          "title": "Дока: JavaScript",
+          "url": "https://doka.guide/js/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Понятные статьи про промисы, async/await и работу с DOM на русском.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Приложение погоды или поиска фильмов",
+        "description": "Страница с поиском: пользователь вводит город или название, вы запрашиваете открытое API (например, Open-Meteo), показываете результаты карточками, состояние загрузки и ошибки. Последние запросы сохраняются в localStorage."
+      }
+    },
+    {
+      "id": "tooling",
+      "title": "Git и инструменты фронтендера",
+      "level": "junior",
+      "duration": "2–3 недели",
+      "topics": [
+        {
+          "id": "git-fe",
+          "title": "Git и GitHub",
+          "why": "Весь код в командах живёт в Git. Плюс GitHub — ваше портфолио и бесплатный хостинг через Pages.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "npm-vite",
+          "title": "npm и сборщик Vite",
+          "why": "Современные проекты собираются из сотен пакетов. Vite запускает проект за секунды и собирает его для продакшена.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "devtools",
+          "title": "DevTools браузера",
+          "why": "Главный инструмент отладки: посмотреть стили, сетевые запросы, ошибки и производительность.",
+          "duration": "3–4 дня",
+          "priority": "must"
+        },
+        {
+          "id": "linters-fe",
+          "title": "ESLint и Prettier",
+          "why": "Автоматически находят ошибки и приводят код к единому стилю. Стандарт в любой команде.",
+          "duration": "1–2 дня",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Pro Git (книга на русском)",
+          "url": "https://git-scm.com/book/ru/v2",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная бесплатная книга про Git. Хватит первых трёх глав.",
+          "verified": true
+        },
+        {
+          "title": "Документация Vite: Getting Started",
+          "url": "https://vite.dev/guide/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Короткое официальное руководство: создать проект одной командой и понять, что происходит.",
+          "verified": true
+        },
+        {
+          "title": "Chrome DevTools",
+          "url": "https://developer.chrome.com/docs/devtools",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная документация по инструментам разработчика, частично на русском.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Перенос проекта на Vite",
+        "description": "Переведите приложение с прошлого этапа на Vite: разбейте код на модули, подключите ESLint и Prettier, настройте автоматический деплой на GitHub Pages. Ведите историю коммитов осмысленно."
+      }
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "level": "junior",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "react-components",
+          "title": "Компоненты, JSX, props",
+          "why": "React — самый востребованный фреймворк в вакансиях. Интерфейс собирается из компонентов, как из кубиков.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "react-state-hooks",
+          "title": "Состояние и хуки: useState, useEffect, useRef",
+          "why": "Хуки управляют данными и побочными эффектами. Без них не написать ни одного реального компонента.",
+          "duration": "3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "react-routing",
+          "title": "Маршрутизация (React Router)",
+          "why": "Позволяет сделать многостраничное приложение без перезагрузки страницы.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "react-forms-data",
+          "title": "Формы и загрузка данных (TanStack Query)",
+          "why": "Загрузка, кэширование и обновление данных с сервера — половина работы фронтендера. Библиотеки сильно её упрощают.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "state-management",
+          "title": "Глобальное состояние: Context, Zustand или Redux Toolkit",
+          "why": "Нужно, когда данные используют многие компоненты сразу. Redux часто встречается в старых проектах и в вакансиях.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "React: официальная документация (на русском)",
+          "url": "https://ru.react.dev/learn",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Новая документация React — фактически бесплатный учебник с интерактивными примерами и задачами.",
+          "verified": true
+        },
+        {
+          "title": "The Odin Project: React",
+          "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатная программа с упором на проекты: после каждой темы вы делаете приложение сами.",
+          "verified": true
+        },
+        {
+          "title": "roadmap.sh: Frontend Developer",
+          "url": "https://roadmap.sh/frontend",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Подробная карта фронтенда. Удобно сверяться, что ничего не упустили.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Интернет-магазин на React",
+        "description": "Каталог товаров из публичного API (например, DummyJSON), страница товара, фильтры и поиск, корзина с сохранением в localStorage, несколько страниц через React Router. Задеплойте и добавьте ссылку в README."
+      }
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "level": "junior",
+      "duration": "3–4 недели",
+      "topics": [
+        {
+          "id": "ts-basics",
+          "title": "Типы, интерфейсы, union-типы",
+          "why": "TypeScript ловит ошибки до запуска кода. Сегодня он есть в большинстве вакансий фронтенда.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "ts-generics",
+          "title": "Дженерики и утилитарные типы",
+          "why": "Позволяют писать переиспользуемые типизированные функции и компоненты.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        },
+        {
+          "id": "ts-react",
+          "title": "TypeScript в React",
+          "why": "Типизация props и хуков делает компоненты самодокументируемыми и безопасными.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "The TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальный учебник от создателей языка. Читается последовательно, как книга.",
+          "verified": true
+        },
+        {
+          "title": "Total TypeScript: Beginner's TypeScript",
+          "url": "https://www.totaltypescript.com/tutorials/beginners-typescript",
+          "type": "practice",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатный интерактивный тренажёр от одного из лучших преподавателей TypeScript.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Магазин на TypeScript",
+        "description": "Переведите интернет-магазин с прошлого этапа на TypeScript: типы для товаров и корзины, типизированные компоненты и хуки, строгий режим strict: true без any."
+      }
+    },
+    {
+      "id": "quality-fe",
+      "title": "Тестирование, доступность и производительность",
+      "level": "middle",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "unit-tests-fe",
+          "title": "Тесты компонентов: Vitest и Testing Library",
+          "why": "Позволяют менять код без страха. На уровне Middle от вас ждут тестов к своим фичам.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "e2e-tests",
+          "title": "E2E-тесты (Playwright)",
+          "why": "Проверяют приложение глазами пользователя: открыть страницу, заполнить форму, оформить заказ.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        },
+        {
+          "id": "a11y",
+          "title": "Доступность (a11y)",
+          "why": "Интерфейсом должны пользоваться все, в том числе люди со скринридером или только с клавиатурой. Во многих странах это требование закона.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "web-performance",
+          "title": "Производительность: Core Web Vitals, загрузка, рендеринг",
+          "why": "Медленный сайт теряет пользователей и позиции в поиске. Нужно уметь найти и устранить узкое место.",
+          "duration": "2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Testing Library: документация",
+          "url": "https://testing-library.com/docs/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Учит тестировать компоненты так, как ими пользуется человек, а не через детали реализации.",
+          "verified": true
+        },
+        {
+          "title": "web.dev: Learn Accessibility",
+          "url": "https://web.dev/learn/accessibility",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатный курс от команды Chrome: всё о доступности по шагам, с примерами.",
+          "verified": true
+        },
+        {
+          "title": "web.dev: Learn Performance",
+          "url": "https://web.dev/learn/performance",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Объясняет, как ускорить загрузку: изображения, шрифты, JavaScript, кэширование.",
+          "verified": true
+        },
+        {
+          "title": "Playwright: Getting Started",
+          "url": "https://playwright.dev/docs/intro",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное руководство по самому удобному на сегодня инструменту E2E-тестов.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Аудит и улучшение своего проекта",
+        "description": "Прогоните интернет-магазин через Lighthouse, запишите оценки. Исправьте проблемы доступности (навигация с клавиатуры, alt, контраст) и производительности (ленивая загрузка, размер бандла). Напишите 10 тестов компонентов и 2 E2E-сценария. Опишите результаты «до/после» в README."
+      }
+    },
+    {
+      "id": "advanced-fe",
+      "title": "Next.js, браузер изнутри и архитектура",
+      "level": "middle",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "nextjs",
+          "title": "Next.js: серверный рендеринг (SSR, SSG)",
+          "why": "Ускоряет первую загрузку и улучшает SEO. Next.js часто требуют в вакансиях уровня Middle.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "browser-internals",
+          "title": "Как работает браузер: парсинг, рендеринг, перерисовка",
+          "why": "Понимание этого процесса объясняет, почему анимация тормозит и почему страница «прыгает».",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "fe-architecture",
+          "title": "Архитектура фронтенда: структура проекта, Feature-Sliced Design",
+          "why": "В больших проектах важно, чтобы код можно было найти и поменять без страха. Middle должен уметь договориться о структуре.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "web-security-fe",
+          "title": "Безопасность: XSS, CSRF, CORS",
+          "why": "Фронтенд — первое место, куда приходит атакующий. Нужно понимать основные угрозы.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Next.js Learn",
+          "url": "https://nextjs.org/learn",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальный бесплатный курс: собираете полноценное приложение-дашборд шаг за шагом.",
+          "verified": true
+        },
+        {
+          "title": "MDN: How browsers work",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Подробно и понятно о том, что делает браузер от получения HTML до пикселей на экране.",
+          "verified": true
+        },
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Самые частые уязвимости веб-приложений, в том числе XSS, с примерами защиты.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Блог или портфолио на Next.js",
+        "description": "Сделайте сайт на Next.js со статическими страницами статей (SSG), динамической страницей поиска и формой. Добейтесь оценки Lighthouse 90+ по всем пунктам. Опишите в README, где какой тип рендеринга используется и почему."
+      }
+    }
+  ],
+  "mistakes": [
+    "Сразу браться за React, не разобравшись в JavaScript. Потом сложно понять, где заканчивается фреймворк и начинается язык.",
+    "Бесконечно верстать по туториалам и не делать своих проектов.",
+    "Учить сразу три фреймворка (React, Vue, Angular). Выберите один, лучше тот, что чаще встречается в вакансиях.",
+    "Игнорировать доступность и семантику: интерфейс из одних div — первое, что заметят на ревью.",
+    "Не смотреть на сайт с телефона. Проверяйте адаптивность на каждом шаге."
+  ],
+  "canSkip": [
+    "Старые технологии: jQuery, Bootstrap, float-вёрстку.",
+    "Настройку Webpack с нуля: на старте хватит Vite.",
+    "Vue, Angular и Svelte, если уже выбран React.",
+    "Глубокую CSS-анимацию и WebGL.",
+    "Микрофронтенды и монорепозитории: это уровень Middle+ и выше."
+  ],
+  "jobReady": {
+    "portfolio": [
+      "2–3 задеплоенных проекта со ссылками, которые работают на телефоне",
+      "Хотя бы одно приложение на React + TypeScript с работой через API, маршрутизацией и состоянием",
+      "Аккуратный код на GitHub: понятная структура, README со скриншотами, линтер",
+      "Плюсом будут тесты и хорошая оценка Lighthouse"
+    ],
+    "interviewQuestions": [
+      "Что такое event loop? В каком порядке выполнится этот код с setTimeout и Promise?",
+      "Что такое замыкание? Приведите пример из практики",
+      "Чем отличаются let, const и var?",
+      "Как работает каскад и специфичность в CSS?",
+      "Чем отличается flexbox от grid? Когда что использовать?",
+      "Зачем в React нужен key в списках?",
+      "Когда срабатывает useEffect и как избежать лишних перерисовок?",
+      "Что происходит, когда вы вводите адрес сайта в браузере?"
+    ]
+  },
+  "related": [
+    {
+      "slug": "fullstack",
+      "note": "Логичный шаг: добавить Node.js и базы данных, чтобы делать приложение целиком."
+    },
+    {
+      "slug": "mobile",
+      "note": "С React Native можно делать мобильные приложения на знакомом стеке."
+    },
+    {
+      "slug": "qa",
+      "note": "Навыки тестирования интерфейсов пригодятся в автоматизации тестирования."
+    }
+  ]
+}

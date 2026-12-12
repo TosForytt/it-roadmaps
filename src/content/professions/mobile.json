@@ -1,0 +1,697 @@
+{
+  "title": "Mobile-разработчик (Android / iOS)",
+  "icon": "📱",
+  "order": 10,
+  "summary": "Делает приложения для смартфонов: от банковских и маркетплейсов до игр-головоломок. Выбирает платформу: Android на Kotlin или iOS на Swift.",
+  "about": {
+    "what": "Мобильный разработчик создаёт приложения, которые люди устанавливают из Google Play и App Store. Он верстает экраны, получает данные с сервера, хранит их на устройстве, работает с камерой, геолокацией и уведомлениями, следит за тем, чтобы приложение не тормозило и не разряжало батарею. Почти всегда разработчик выбирает одну платформу: Android (язык Kotlin) или iOS (язык Swift). В этом роадмапе после общих этапов путь раздваивается на ветки. Выберите одну и отмечайте только её темы. Для iOS-разработки нужен компьютер Mac: Xcode работает только на macOS. Для Android подойдёт любой компьютер.",
+    "tasks": [
+      "Верстать экраны приложения по макетам дизайнера",
+      "Получать данные с сервера через API и показывать их пользователю",
+      "Хранить данные на устройстве для работы без интернета",
+      "Работать с возможностями телефона: камера, геолокация, push-уведомления",
+      "Следить за производительностью, размером приложения и расходом батареи",
+      "Публиковать обновления в Google Play и App Store"
+    ],
+    "confusedWith": [
+      {
+        "slug": "frontend",
+        "difference": "делает интерфейсы для браузера на HTML, CSS и JavaScript. Мобильный разработчик пишет нативные приложения на Kotlin или Swift."
+      },
+      {
+        "slug": "gamedev",
+        "difference": "мобильные игры обычно делают на игровых движках (Unity, Godot), это отдельная специализация."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "mobile-foundations",
+      "title": "Общая база: программирование, Git, как устроены приложения",
+      "level": "start",
+      "duration": "1 месяц",
+      "topics": [
+        {
+          "id": "choose-platform",
+          "title": "Выбор платформы: Android или iOS",
+          "why": "От выбора зависят язык, инструменты и вакансии. Посмотрите вакансии в своём городе и учтите, есть ли у вас Mac.",
+          "duration": "1–2 дня",
+          "priority": "must"
+        },
+        {
+          "id": "git-mobile",
+          "title": "Git и GitHub",
+          "why": "Код приложений хранится в Git, а GitHub — ваше портфолио.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "app-lifecycle-concepts",
+          "title": "Как устроено мобильное приложение: экраны, жизненный цикл, разрешения",
+          "why": "Приложение может быть свёрнуто или убито системой в любой момент. Это главное отличие от программ для компьютера.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "http-mobile",
+          "title": "Основы HTTP и JSON",
+          "why": "Почти любое приложение общается с сервером. Нужно понимать, что происходит при запросе.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "roadmap.sh: Android Developer",
+          "url": "https://roadmap.sh/android",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Карта Android-разработки: помогает понять объём профессии до выбора.",
+          "verified": true
+        },
+        {
+          "title": "roadmap.sh: iOS Developer",
+          "url": "https://roadmap.sh/ios",
+          "type": "article",
+          "lang": "en",
+          "free": true,
+          "why": "Карта iOS-разработки для сравнения двух путей.",
+          "verified": true
+        },
+        {
+          "title": "Pro Git (книга на русском)",
+          "url": "https://git-scm.com/book/ru/v2",
+          "type": "book",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная бесплатная книга про Git.",
+          "verified": true
+        },
+        {
+          "title": "MDN: Обзор протокола HTTP",
+          "url": "https://developer.mozilla.org/ru/docs/Web/HTTP/Overview",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Надёжное объяснение того, как клиент общается с сервером.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Разбор любимого приложения",
+        "description": "Выберите приложение, которым пользуетесь каждый день. Нарисуйте схему его экранов и переходов, выпишите, какие данные оно, вероятно, получает с сервера и что хранит на телефоне. Это будет план для собственных проектов."
+      }
+    },
+    {
+      "id": "kotlin",
+      "title": "Язык Kotlin",
+      "level": "start",
+      "branch": "Android",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "kotlin-basics",
+          "title": "Синтаксис Kotlin: переменные, функции, условия, коллекции",
+          "why": "Kotlin — официальный язык Android-разработки. Без уверенного знания языка учить Android будет тяжело.",
+          "duration": "4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "kotlin-oop",
+          "title": "ООП в Kotlin: классы, интерфейсы, data class, sealed class",
+          "why": "Всё в Android построено на классах. Data и sealed классы используются в каждом проекте.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "kotlin-null-safety",
+          "title": "Null safety и лямбды",
+          "why": "Null safety защищает от самой частой ошибки — NullPointerException. Лямбды нужны для Compose.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kotlin: Get started",
+          "url": "https://kotlinlang.org/docs/getting-started.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация с интерактивным туром по языку.",
+          "verified": true
+        },
+        {
+          "title": "Kotlin Koans",
+          "url": "https://play.kotlinlang.org/koans/overview",
+          "type": "practice",
+          "lang": "en",
+          "free": true,
+          "why": "Короткие упражнения прямо в браузере, которые проводят по всем возможностям языка.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Консольная игра на Kotlin",
+        "description": "Напишите консольную игру «Виселица» или «Крестики-нолики»: классы для игрового поля и игроков, sealed class для состояния игры, обработка некорректного ввода."
+      }
+    },
+    {
+      "id": "swift",
+      "title": "Язык Swift",
+      "level": "start",
+      "branch": "iOS",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "swift-basics",
+          "title": "Синтаксис Swift: переменные, функции, коллекции, опционалы",
+          "why": "Swift — основной язык iOS-разработки. Опционалы — его главная особенность, без них не понять ни одного примера.",
+          "duration": "4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "swift-types",
+          "title": "Структуры, классы, протоколы, перечисления",
+          "why": "В Swift много решают через структуры и протоколы. Важно понимать разницу между значимыми и ссылочными типами.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "swift-closures",
+          "title": "Замыкания и обработка ошибок",
+          "why": "Замыкания используются повсюду в SwiftUI и при работе с сетью.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Swift Programming Language",
+          "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/",
+          "type": "book",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная книга о языке от Apple. Начните с раздела A Swift Tour.",
+          "verified": true
+        },
+        {
+          "title": "100 Days of Swift (Hacking with Swift)",
+          "url": "https://www.hackingwithswift.com/100",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатный курс по часу в день: язык и первые приложения, с проверочными тестами.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Консольная игра на Swift",
+        "description": "Напишите в Xcode (Command Line Tool) или Swift Playground игру «Угадай число» или «Крестики-нолики»: структуры для поля, перечисление для состояния игры, обработка ошибок ввода."
+      }
+    },
+    {
+      "id": "android-ui",
+      "title": "Android: интерфейс на Jetpack Compose",
+      "level": "junior",
+      "branch": "Android",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "android-studio",
+          "title": "Android Studio, эмулятор, структура проекта",
+          "why": "Рабочая среда Android-разработчика: здесь пишут, запускают и отлаживают приложения.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "compose-basics",
+          "title": "Jetpack Compose: компоненты, состояние, списки",
+          "why": "Современный способ делать интерфейсы на Android. Новые проекты пишут на Compose.",
+          "duration": "4–5 недель",
+          "priority": "must"
+        },
+        {
+          "id": "compose-navigation",
+          "title": "Навигация между экранами",
+          "why": "Любое настоящее приложение состоит из нескольких экранов.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "android-views",
+          "title": "Старый подход: XML-вёрстка и View",
+          "why": "Встречается в существующих проектах. Достаточно уметь читать такой код.",
+          "duration": "1 неделя",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Android Basics with Compose",
+          "url": "https://developer.android.com/courses/android-basics-compose/course",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальный бесплатный курс от Google: от первого приложения до работы с сетью и базой данных.",
+          "verified": true
+        },
+        {
+          "title": "Документация Jetpack Compose",
+          "url": "https://developer.android.com/develop/ui/compose/documentation",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная документация, частично переведённая на русский.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Список дел на Compose",
+        "description": "Приложение со списком задач: добавление, отметка выполнения, удаление свайпом, экран подробностей. Состояние переживает поворот экрана."
+      }
+    },
+    {
+      "id": "ios-ui",
+      "title": "iOS: интерфейс на SwiftUI",
+      "level": "junior",
+      "branch": "iOS",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "xcode",
+          "title": "Xcode, симулятор, структура проекта",
+          "why": "Рабочая среда iOS-разработчика. Работает только на Mac.",
+          "duration": "1 неделя",
+          "priority": "must"
+        },
+        {
+          "id": "swiftui-basics",
+          "title": "SwiftUI: View, модификаторы, состояние, списки",
+          "why": "Современный способ делать интерфейсы для iOS. Новые проекты всё чаще пишут на SwiftUI.",
+          "duration": "4–5 недель",
+          "priority": "must"
+        },
+        {
+          "id": "swiftui-navigation",
+          "title": "Навигация между экранами",
+          "why": "Любое приложение состоит из нескольких экранов, связанных переходами.",
+          "duration": "1–2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "uikit",
+          "title": "UIKit",
+          "why": "Старый, но до сих пор очень распространённый фреймворк. Во многих компаниях его требуют наравне со SwiftUI.",
+          "duration": "3 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Apple: SwiftUI Tutorials",
+          "url": "https://developer.apple.com/tutorials/swiftui",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Официальные пошаговые уроки от Apple с готовыми проектами.",
+          "verified": true
+        },
+        {
+          "title": "100 Days of SwiftUI (Hacking with Swift)",
+          "url": "https://www.hackingwithswift.com/100/swiftui",
+          "type": "course",
+          "lang": "en",
+          "free": true,
+          "why": "Бесплатный курс с проектами, один из самых популярных путей в iOS-разработку.",
+          "verified": true
+        },
+        {
+          "title": "Stanford CS193p: Developing Apps for iOS",
+          "url": "https://cs193p.stanford.edu/",
+          "type": "video",
+          "lang": "en",
+          "free": true,
+          "why": "Лекции Стэнфорда по SwiftUI в открытом доступе: глубоко объясняют, как всё устроено.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Список дел на SwiftUI",
+        "description": "Приложение со списком задач: добавление, отметка выполнения, удаление свайпом, экран подробностей, поддержка тёмной темы."
+      }
+    },
+    {
+      "id": "network-data-arch",
+      "title": "Сеть, хранение данных и архитектура",
+      "level": "junior",
+      "duration": "2 месяца",
+      "topics": [
+        {
+          "id": "networking-mobile",
+          "title": "Запросы к API (Retrofit/Ktor или URLSession)",
+          "why": "Приложение без данных с сервера — редкость. Нужно уметь загрузить данные, показать загрузку и ошибку.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "local-storage-mobile",
+          "title": "Локальное хранение (Room или SwiftData/Core Data)",
+          "why": "Позволяет приложению работать без интернета и не грузить одно и то же заново.",
+          "duration": "2 недели",
+          "priority": "must"
+        },
+        {
+          "id": "mvvm",
+          "title": "Архитектура MVVM и разделение на слои",
+          "why": "Отделяет интерфейс от логики. Без этого код приложения быстро превращается в кашу, а на собеседовании об этом спрашивают всегда.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "di",
+          "title": "Внедрение зависимостей (Hilt / DI в Swift)",
+          "why": "Упрощает тестирование и замену компонентов. Стандарт в Android-проектах.",
+          "duration": "1 неделя",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Android: руководство по архитектуре приложения",
+          "url": "https://developer.android.com/topic/architecture",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальные рекомендации Google по слоям, ViewModel и потокам данных, на русском.",
+          "verified": true
+        },
+        {
+          "title": "Android: Room",
+          "url": "https://developer.android.com/training/data-storage/room",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальное руководство по локальной базе данных на Android.",
+          "verified": true
+        },
+        {
+          "title": "Apple: URLSession",
+          "url": "https://developer.apple.com/documentation/foundation/urlsession",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация по сетевым запросам в iOS.",
+          "verified": true
+        },
+        {
+          "title": "Apple: SwiftData",
+          "url": "https://developer.apple.com/documentation/swiftdata",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Современный способ хранить данные в iOS-приложениях, проще Core Data.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Приложение-каталог с офлайн-режимом",
+        "description": "Приложение, которое загружает данные из открытого API (фильмы, рецепты, погода), показывает список и детальный экран, сохраняет избранное локально и показывает последние данные без интернета. Архитектура MVVM."
+      }
+    },
+    {
+      "id": "publishing",
+      "title": "Публикация приложения",
+      "level": "junior",
+      "duration": "2–3 недели",
+      "topics": [
+        {
+          "id": "store-publishing",
+          "title": "Публикация в Google Play или App Store",
+          "why": "Приложение в магазине — сильный аргумент в портфолио. Плюс вы разберётесь с подписью, версиями и правилами магазинов.",
+          "duration": "1–2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "release-builds",
+          "title": "Release-сборки, подпись, версионирование",
+          "why": "Релизная сборка отличается от отладочной. Ошибки здесь мешают выпустить обновление.",
+          "duration": "1 неделя",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Справка Google Play Console",
+          "url": "https://support.google.com/googleplay/android-developer/",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальная справка о публикации в Google Play на русском. Аккаунт разработчика стоит единоразовый взнос.",
+          "verified": true
+        },
+        {
+          "title": "App Store Connect",
+          "url": "https://developer.apple.com/app-store-connect/",
+          "type": "docs",
+          "lang": "en",
+          "free": false,
+          "why": "Официальный инструмент публикации в App Store. Для публикации нужна платная ежегодная подписка Apple Developer Program.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Выпуск своего приложения",
+        "description": "Подготовьте приложение-каталог к релизу: иконка, экран запуска, скриншоты, описание, политика конфиденциальности. Опубликуйте в магазине, или, если не хотите платить за аккаунт, выложите релизную сборку (APK) на GitHub Releases."
+      }
+    },
+    {
+      "id": "android-advanced",
+      "title": "Android: асинхронность, тесты и производительность",
+      "level": "middle",
+      "branch": "Android",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "coroutines-flow",
+          "title": "Корутины и Flow",
+          "why": "Стандарт асинхронности в Android. Без них не написать сетевой слой и реактивный интерфейс.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "android-testing",
+          "title": "Тестирование: юнит-тесты и UI-тесты",
+          "why": "На уровне Middle ожидают, что вы покрываете тестами логику ViewModel и ключевые экраны.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "android-performance",
+          "title": "Производительность и профилирование",
+          "why": "Тормозящий список или утечка памяти — частые проблемы, которые Middle должен уметь найти.",
+          "duration": "2 недели",
+          "priority": "nice"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kotlin: Coroutines guide",
+          "url": "https://kotlinlang.org/docs/coroutines-guide.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальное руководство по корутинам от создателей Kotlin.",
+          "verified": true
+        },
+        {
+          "title": "Android: тестирование приложений",
+          "url": "https://developer.android.com/training/testing",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальное руководство: виды тестов, инструменты, стратегия.",
+          "verified": true
+        },
+        {
+          "title": "Android: производительность приложений",
+          "url": "https://developer.android.com/topic/performance/overview",
+          "type": "docs",
+          "lang": "ru",
+          "free": true,
+          "why": "Официальное руководство по поиску и устранению проблем с производительностью.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Каталог на корутинах с тестами",
+        "description": "Переведите сетевой слой каталога на корутины и Flow, добавьте пагинацию и обновление свайпом. Напишите юнит-тесты на ViewModel и 2–3 UI-теста. Найдите в профайлере и исправьте одно узкое место."
+      }
+    },
+    {
+      "id": "ios-advanced",
+      "title": "iOS: Swift Concurrency, тесты и производительность",
+      "level": "middle",
+      "branch": "iOS",
+      "duration": "2–3 месяца",
+      "topics": [
+        {
+          "id": "swift-concurrency",
+          "title": "Swift Concurrency: async/await, акторы",
+          "why": "Современный стандарт асинхронности в iOS. Делает сетевой код проще и безопаснее.",
+          "duration": "3–4 недели",
+          "priority": "must"
+        },
+        {
+          "id": "ios-testing",
+          "title": "Тестирование: XCTest, UI-тесты",
+          "why": "Middle-разработчик покрывает тестами бизнес-логику и ключевые сценарии.",
+          "duration": "2–3 недели",
+          "priority": "must"
+        },
+        {
+          "id": "ios-memory",
+          "title": "Управление памятью (ARC) и Instruments",
+          "why": "Утечки памяти из-за циклических ссылок — классическая проблема iOS и частый вопрос на собеседованиях.",
+          "duration": "2 недели",
+          "priority": "must"
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Swift Programming Language: Concurrency",
+          "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная глава о конкурентности в Swift: async/await, задачи, акторы.",
+          "verified": true
+        },
+        {
+          "title": "Apple: XCTest",
+          "url": "https://developer.apple.com/documentation/xctest",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация по тестированию iOS-приложений.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Каталог на async/await с тестами",
+        "description": "Переведите сетевой слой каталога на async/await, добавьте пагинацию и обновление жестом. Напишите юнит-тесты на модели представления и UI-тест на основной сценарий. Проверьте приложение в Instruments на утечки памяти."
+      }
+    },
+    {
+      "id": "ci-crossplatform",
+      "title": "CI для мобильных и кроссплатформенная разработка",
+      "level": "middle",
+      "duration": "1,5–2 месяца",
+      "topics": [
+        {
+          "id": "mobile-ci",
+          "title": "Автоматизация сборки и выкладки (fastlane, CI)",
+          "why": "Ручная сборка и загрузка в магазин отнимают часы. В командах это автоматизируют.",
+          "duration": "2 недели",
+          "priority": "nice"
+        },
+        {
+          "id": "crossplatform",
+          "title": "Кроссплатформа: Flutter, Kotlin Multiplatform, React Native",
+          "why": "Позволяют писать одно приложение сразу для двух платформ. Полезно понимать плюсы и минусы каждого подхода.",
+          "duration": "3–4 недели",
+          "priority": "later"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Документация fastlane",
+          "url": "https://docs.fastlane.tools/",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Самый популярный инструмент автоматизации сборки и публикации для Android и iOS.",
+          "verified": true
+        },
+        {
+          "title": "Kotlin Multiplatform: Get started",
+          "url": "https://kotlinlang.org/docs/multiplatform/get-started.html",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Общая логика на Kotlin для Android и iOS. Быстро набирает популярность.",
+          "verified": true
+        },
+        {
+          "title": "Flutter: установка и первые шаги",
+          "url": "https://docs.flutter.dev/get-started",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Официальная документация Flutter — самого популярного кроссплатформенного фреймворка.",
+          "verified": true
+        },
+        {
+          "title": "React Native: Introduction",
+          "url": "https://reactnative.dev/docs/getting-started",
+          "type": "docs",
+          "lang": "en",
+          "free": true,
+          "why": "Хороший вариант, если вы уже знаете React и JavaScript.",
+          "verified": true
+        }
+      ],
+      "project": {
+        "title": "Автоматический релиз",
+        "description": "Настройте GitHub Actions: на каждый Pull Request запускаются тесты и сборка, на тег — сборка релизной версии через fastlane. Бонус: сделайте маленький экран своего приложения на Flutter или KMP и сравните опыт."
+      }
+    }
+  ],
+  "mistakes": [
+    "Учить Android и iOS одновременно. Выберите одну платформу и доведите её до первой работы.",
+    "Пропускать язык и сразу делать приложения по видео. Без уверенного Kotlin или Swift любой шаг в сторону ломает всё.",
+    "Писать всю логику прямо в экранах. Без архитектуры код быстро становится неподдерживаемым.",
+    "Не проверять поворот экрана, плохой интернет и маленькие экраны.",
+    "Начинать iOS-разработку без Mac. Это возможно только с большими сложностями."
+  ],
+  "canSkip": [
+    "Вторую платформу до первой работы.",
+    "Кроссплатформенные фреймворки, если цель — нативная разработка.",
+    "Java для Android: хватит Kotlin, читать Java научитесь по ходу.",
+    "Objective-C для iOS: нужен только для поддержки очень старых проектов.",
+    "Анимации и сложные кастомные компоненты на старте."
+  ],
+  "jobReady": {
+    "portfolio": [
+      "2–3 приложения на GitHub со скриншотами или GIF в README",
+      "Хотя бы одно приложение с сетью, локальным хранением и архитектурой MVVM",
+      "Приложение в Google Play / App Store или релизная сборка в GitHub Releases",
+      "Тесты на ключевую логику"
+    ],
+    "interviewQuestions": [
+      "Расскажите о жизненном цикле Activity / UIViewController (или экрана в Compose / SwiftUI)",
+      "Что такое MVVM? Зачем нужна ViewModel?",
+      "Как сохранить состояние экрана при повороте или выгрузке приложения?",
+      "Android: что такое корутины и диспетчеры? iOS: что такое ARC и retain cycle?",
+      "Чем отличаются struct и class в Swift / data class и обычный класс в Kotlin?",
+      "Как организовать работу приложения без интернета?",
+      "Как найти и исправить тормоза в длинном списке?",
+      "Расскажите о самом сложном баге в вашем приложении"
+    ]
+  },
+  "related": [
+    {
+      "slug": "frontend",
+      "note": "Через React Native можно перейти в веб и обратно."
+    },
+    {
+      "slug": "gamedev",
+      "note": "Если хочется делать мобильные игры на Unity или Godot."
+    },
+    {
+      "slug": "qa",
+      "note": "Тестирование мобильных приложений — отдельная востребованная специализация."
+    }
+  ]
+}

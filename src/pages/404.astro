@@ -1,0 +1,13 @@
+---
+// Страница «не найдено». GitHub Pages сам показывает 404.html.
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site.js';
+---
+
+<Base title="Страница не найдена">
+  <div class="prose" style="padding: 4rem 0">
+    <h1>Такой страницы нет</h1>
+    <p>Возможно, ссылка устарела или в адресе опечатка.</p>
+    <p><a href={url('')}>← Вернуться к списку профессий</a></p>
+  </div>
+</Base>

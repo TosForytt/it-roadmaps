@@ -1,0 +1,206 @@
+---
+// Визуальная схема роадмапа: блоки этапов, соединённые стрелками.
+// Этапы сгруппированы по уровню (с нуля / до Junior / до Middle).
+// Если у нескольких этапов подряд указано поле "branch",
+// они встают рядом — это развилка (например, Android и iOS).
+import { LEVEL, PRIORITY } from '../lib/site.js';
+
+const { stages } = Astro.props;
+
+// Группируем этапы: сначала по уровню, внутри — в «ряды»
+const zones = [];
+stages.forEach((stage, index) => {
+  let zone = zones.at(-1);
+  if (!zone || zone.level !== stage.level) {
+    zone = { level: stage.level, rows: [] };
+    zones.push(zone);
+  }
+  const lastRow = zone.rows.at(-1);
+  const item = { ...stage, number: index + 1 };
+  if (stage.branch && lastRow && lastRow[0].branch) {
+    lastRow.push(item); // продолжаем развилку
+  } else {
+    zone.rows.push([item]);
+  }
+});
+---
+
+<div class="diagram" aria-label="Схема роадмапа">
+  {
+    zones.map((zone) => (
+      <section class={`zone zone-${zone.level}`}>
+        <h3 class="zone-title">{LEVEL[zone.level]}</h3>
+        {zone.rows.map((row) => (
+          <div class={row.length > 1 ? 'row row-fork' : 'row'}>
+            {row.map((stage) => (
+              <a class="block" href={`#stage-${stage.id}`} data-stage-block={stage.id} data-branch={stage.branch}>
+                <span class="block-head">
+                  <span class="num">{stage.number}</span>
+                  <span class="block-title">{stage.title}</span>
+                </span>
+                {stage.branch && <span class="branch">Ветка: {stage.branch}</span>}
+                <span class="block-time">⏱ {stage.duration}</span>
+                <span class="chips">
+                  {stage.topics.map((t) => (
+                    <span class={`chip chip-${t.priority}`} data-chip={t.id} title={PRIORITY[t.priority]}>
+                      {t.title}
+                    </span>
+                  ))}
+                </span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .diagram {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zone {
+    position: relative;
+    border-left: 3px solid var(--border);
+    padding: 0.25rem 0 0.5rem 1.25rem;
+  }
+  .zone-start {
+    border-left-color: var(--later);
+  }
+  .zone-junior {
+    border-left-color: var(--accent);
+  }
+  .zone-middle {
+    border-left-color: var(--must);
+  }
+
+  .zone-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .row {
+    display: grid;
+    gap: 0.75rem;
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  /* Стрелка вниз между рядами */
+  .row::after {
+    content: '↓';
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .zone:last-child .row:last-child::after {
+    content: '🎯';
+  }
+
+  .row-fork {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 640px;
+    width: 100%;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .block.is-muted {
+    opacity: 0.35;
+  }
+  .block:hover {
+    border-color: var(--accent);
+  }
+  .block.is-done {
+    border-color: var(--done);
+    background: var(--done-soft);
+  }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  .block.is-done .num {
+    background: var(--done);
+    color: var(--surface);
+  }
+
+  .branch,
+  .block-time {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .chip {
+    font-size: 0.78rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+  }
+  .chip-must {
+    background: var(--must-soft);
+    color: var(--must);
+  }
+  .chip-nice {
+    background: var(--nice-soft);
+    color: var(--nice);
+  }
+  .chip-later {
+    background: transparent;
+    color: var(--later);
+    border-color: var(--border);
+    border-style: dashed;
+  }
+  .chip.is-done {
+    background: var(--done-soft);
+    color: var(--done);
+    border-color: transparent;
+    text-decoration: line-through;
+  }
+
+  @media (max-width: 560px) {
+    .zone {
+      padding-left: 0.75rem;
+    }
+  }
+</style>

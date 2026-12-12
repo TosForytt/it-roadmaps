@@ -1,0 +1,159 @@
+---
+// Подробный блок одного этапа: темы с чекбоксами, ресурсы, мини-проект.
+import ResourceItem from './ResourceItem.astro';
+import { LEVEL, PRIORITY } from '../lib/site.js';
+
+const { stage, number } = Astro.props;
+---
+
+<section class="stage card" id={`stage-${stage.id}`} data-branch={stage.branch}>
+  <header class="stage-head">
+    <span class="num">{number}</span>
+    <div>
+      <h3>{stage.title}</h3>
+      <p class="stage-meta">
+        <span class="badge">{LEVEL[stage.level]}</span>
+        {stage.branch && <span class="badge">Ветка: {stage.branch}</span>}
+        <span>⏱ {stage.duration}</span>
+      </p>
+    </div>
+  </header>
+
+  <h4>Темы</h4>
+  <ul class="topics">
+    {
+      stage.topics.map((t) => (
+        <li class="topic" id={`topic-${t.id}`}>
+          <label class="topic-label">
+            <input type="checkbox" data-topic={t.id} data-stage={stage.id} />
+            <span class="topic-title">{t.title}</span>
+          </label>
+          <span class="topic-tags">
+            <span class={`badge badge-${t.priority}`}>{PRIORITY[t.priority]}</span>
+            <span class="badge">⏱ {t.duration}</span>
+          </span>
+          <p class="topic-why">{t.why}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h4>Где учить</h4>
+  <ul class="resources" data-resource-list>
+    {stage.resources.map((r) => <ResourceItem resource={r} />)}
+  </ul>
+  <p class="muted empty" data-resource-empty hidden>
+    Под выбранные фильтры ресурсов нет. Сбросьте фильтры, чтобы увидеть все.
+  </p>
+
+  <div class="project">
+    <h4>🛠 Мини-проект: {stage.project.title}</h4>
+    <p>{stage.project.description}</p>
+  </div>
+</section>
+
+<style>
+  .stage[hidden] {
+    display: none;
+  }
+  .stage {
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 80px;
+  }
+  .stage-head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .stage-head h3 {
+    margin: 0.1rem 0 0.25rem;
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .stage-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  h4 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .topics,
+  .resources {
+    padding: 0;
+    margin: 0;
+  }
+
+  .topic {
+    list-style: none;
+    padding: 0.7rem 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+    scroll-margin-top: 80px;
+  }
+  .topic:nth-child(odd) {
+    background: var(--surface-2);
+  }
+  .topic.is-done .topic-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .topic-label {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.5rem;
+  }
+  .topic-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    vertical-align: middle;
+  }
+  .topic-why {
+    margin: 0.3rem 0 0 1.65rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .empty {
+    font-size: 0.9rem;
+  }
+
+  .project {
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: var(--accent-soft);
+  }
+  .project h4 {
+    margin-top: 0;
+  }
+  .project p {
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .topic-why {
+      margin-left: 0;
+    }
+  }
+</style>
