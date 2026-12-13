@@ -144,15 +144,6 @@
           "verified": true
         },
         {
-          "title": "SQL-EX: упражнения по SQL",
-          "url": "https://sql-ex.ru/",
-          "type": "practice",
-          "lang": "ru",
-          "free": true,
-          "why": "Старейший русскоязычный тренажёр с задачами разной сложности и рейтингом.",
-          "verified": true
-        },
-        {
           "title": "PostgreSQL: оконные функции (учебник)",
           "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
           "type": "docs",
